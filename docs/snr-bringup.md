@@ -32,14 +32,12 @@ python -c "from link import ActuatorLink; print(ActuatorLink.list_ports())"
 
 ## 1. The actuator alone
 
-Flash `archive/actuator_v2` and open a serial monitor at 115200 baud. The host
-tools below still speak `actuator_v2`'s status format, not `controller_final`'s
-(see the README's Status section).
+Flash `controller_final` and open a serial monitor at 115200 baud.
 
 | type | pass |
 |---|---|
-| `s` | `unit=deg`, `encok=1`, `fault=none` |
-| `g 0`, then `s` | `state=IDLE` and `pos` within ±0.25° of 0 (the deadband) |
+| `s` | `Mode/State : IDLE`, `Encoder … [OK]`, `Kill Switch: Clear` |
+| `g 0`, then `s` | `IDLE` and `Position` within ±0.25° of 0 (the deadband) |
 | `g 5`, `g -5`, `g 0` | each lands within ±0.25° and holds there for a minute |
 | a panel button during a move | the button wins, and the move stops |
 
@@ -134,7 +132,7 @@ Then for real:
 python snr_peak.py --port COM3 --sweep -8 8 1 --dwell 3 --plot
 ```
 
-It refuses before moving if the sketch isn't `actuator_v2`, the controller is
+It refuses before moving if the sketch doesn't position in degrees (`controller_final`, or the archived `actuator_v2`), the controller is
 faulted, the range is past ±13°, or the SDR isn't delivering samples. `Ctrl+C`
 stops the motor. The kill switch always works.
 

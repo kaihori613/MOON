@@ -2,9 +2,10 @@
 """
 snr_peak.py
 -----------
-Peak the dish on live SDR SNR: the outer loop around actuator_v2's PID.
+Peak the dish on live SDR SNR: the outer loop around controller_v1's PID
+(controller_final/; the archived actuator_v2 speaks the same 'g <deg>').
 
-    peak.sweep()  ---- "g <deg>" over USB ---->  actuator_v2: PID on angle, 50 Hz
+    peak.sweep()  ---- "g <deg>" over USB ---->  controller_v1: PID on angle
          ^                                              |
          +---- SdrSnrMetric.sample()  <---- RTL-SDR, read once the PID has landed
 
@@ -17,7 +18,7 @@ occurs on both sides of it. See peak.py.
     python snr_peak.py --port COM3 --sweep -8 8 1     find the peak, park, save
     python snr_peak.py --port COM3 --check            is the signal still what it was?
 
-Angles are actuator_v2's: absolute degrees from wherever 'z' set zero.
+Angles are the sketch's: absolute degrees from wherever 'z' set zero.
 
 Run this only once both halves work on their own -- the angle loop holding a
 'g' target typed into the serial console, and `iq_metric.py --watch` giving
@@ -45,10 +46,11 @@ from iq_metric import GOES18_HRIT_HZ, IqMetricError, SdrSnrMetric
 from iq_snr import parse_gain
 from peak import PointingReference, check_pointing, fit_peak, sweep
 
-# Mirrors of archive/actuator_v2/Config.h. The sketch enforces its own copy of the
-# soft limit, but a target past it is not merely refused: it latches
-# fault=range, and every status reads as faulted until 'k'. So refuse here,
-# before anything is sent.
+# DEADBAND_DEG mirrors controller_final/Config.h. SOFT_LIMIT_DEG came from
+# archive/actuator_v2, which latched fault=range past it. controller_v1 only
+# refuses targets past +/-179 deg and relies on the actuator's cam switches,
+# so this host-side limit is now the only thing keeping a sweep inside the
+# dish's useful travel. Refuse here, before anything is sent.
 SOFT_LIMIT_DEG = 13.0
 DEADBAND_DEG = 0.25
 
@@ -57,7 +59,7 @@ DEADBAND_DEG = 0.25
 # reading taken there would be credited to the wrong angle.
 LAND_TOL_DEG = 0.6
 
-BEAMWIDTH_DEG = 12.0        # 1 m dish at 1694 MHz, as in archive/actuator_v2/Config.h
+BEAMWIDTH_DEG = 12.0        # 1 m dish at 1694 MHz, as in archive/actuator_v2/Config.h's notes
 
 # The refining pass: half a beamwidth either side of the coarse peak, at half
 # the coarse step. Narrower would be worse, not better -- see refine_range().
@@ -648,7 +650,8 @@ def main(argv=None):
         st = link.status()
         if st["unit"] != "deg":
             raise PeakRunError(
-                "the sketch on this port is not actuator_v2 (unit is not deg). "
+                "the sketch on this port does not position in degrees (not controller_v1 "
+                "or actuator_v2). "
                 "actuator_v1 reads 'g' as reed counts, so nothing is sent.")
         if st["fault"]:
             raise PeakRunError(
