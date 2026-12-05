@@ -90,7 +90,7 @@ if [ "${1:-}" = "--matrix" ]; then
    for btn in 1 0; do
     for buz in 1 0; do
      for kill in 1 0; do
-      rm -rf "$tmp/b"; cp -r "$ROOT/actuator_v2" "$tmp/b"
+      rm -rf "$tmp/b"; cp -r "$ROOT/archive/actuator_v2" "$tmp/b"
       sed -i "s/^#define MOTOR_DRIVER .*/#define MOTOR_DRIVER  $drv/; \
               s/^#define USE_BUTTONS .*/#define USE_BUTTONS $btn/; \
               s/^#define USE_BUZZER .*/#define USE_BUZZER  $buz/; \

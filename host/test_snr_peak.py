@@ -290,7 +290,7 @@ def test_main_refuses_actuator_v1(fake_port, capsys):
     assert snr_peak.main(SWEEP_ARGS) == 1
     assert lk.commands == []
     assert lk.closed
-    assert "not actuator_v2" in capsys.readouterr().err
+    assert "does not position in degrees" in capsys.readouterr().err
 
 
 def test_main_refuses_a_faulted_controller(fake_port, capsys):

@@ -1,7 +1,8 @@
 """
 link.py
 -------
-Serial transport to the actuator_v1 sketch.
+Serial transport to the actuator sketches: controller_final/controller_v1
+(current), and the archived actuator_v2 and actuator_v1.
 
 This deliberately speaks the console protocol that already exists rather than
 inventing a binary one. Everything this module sends, you could have typed by
@@ -9,7 +10,8 @@ hand into the Serial Monitor -- which means when something misbehaves you can
 unplug the script, open the monitor, and drive the same commands yourself to
 see whether the problem is up here or down there.
 
-Commands used (see actuator_v1.ino):
+Commands used (actuator_v1's letters; controller_v1 and actuator_v2 keep them,
+with 'g' in degrees):
     s        status
     h        home
     c        calibrate
@@ -33,11 +35,20 @@ except ImportError:  # pragma: no cover - import guard for a clearer message
 
 
 BANNERS = ("Actuator System Bench Console",   # actuator_v1
-           "MOON actuator_v2")                # actuator_v2
+           "MOON actuator_v2",                # actuator_v2
+           "MOON controller_v1")              # controller_final
 
 # printStatus() emits space separated key=value pairs. 'travel=? (run c)'
 # trails a parenthesised hint, which this pattern simply ignores.
 _KV = re.compile(r"(\w+)=(\S+)")
+
+# controller_v1 answers 's' with a framed, multi-line block for a human
+# instead of one key=value line. It opens with this header and closes with a
+# rule of dashes; parse_status_block() reads what is in between.
+_BLOCK_START = "SYSTEM STATUS"
+_BLOCK_END = re.compile(r"^-{10,}\s*$")
+_FIELD = re.compile(r"^\s*([A-Za-z/ ]+?)\s*:\s*(.*?)\s*$")
+_NUM = r"(-?\d+(?:\.\d+)?)"
 
 
 class ActuatorError(RuntimeError):
@@ -127,7 +138,9 @@ class ActuatorLink:
 
         Telemetry lines emitted during a move also carry pos= and pwm=, so the
         discriminator for a real status line is 'state=', which only
-        printStatus() produces.
+        printStatus() produces. controller_v1 prints a framed block instead;
+        its 'SYSTEM STATUS' header is the discriminator there, and the block
+        is read through to its closing rule.
         """
         self._write("s")
         deadline = time.time() + timeout
@@ -136,6 +149,16 @@ class ActuatorLink:
             line = self._readline()
             if line is None:
                 continue
+            if _BLOCK_START in line:
+                block = [line]
+                while time.time() < deadline:
+                    more = self._readline()
+                    if more is None:
+                        continue
+                    block.append(more)
+                    if _BLOCK_END.match(more):
+                        return parse_status_block(block)
+                break
             if "state=" not in line:
                 continue
 
@@ -258,6 +281,63 @@ class ActuatorLink:
 
 
 # ---------------------------------------------------------------------------
+
+def parse_status_block(lines) -> dict:
+    """
+    Parse controller_v1's 's' block into the same dict status() returns for
+    the one-line sketches, so callers do not care which one is attached:
+
+        ----------------- SYSTEM STATUS -----------------
+         Mode/State : FAULT [FAULT: stall]
+         Position   : 1.234 deg
+         Target     : 2.000 deg
+         Motor Duty : 0 / 255 PWM
+         Encoder    : Raw 2048 (Zero: 2000) [OK]
+         Kill Switch: Clear
+         Controller : Serial Command
+        -------------------------------------------------
+
+    controller_v1 has no limit-switch, travel or loop-rate fields (those are
+    compiled out), so they come back as their "not known" values.
+    """
+    fields = {}
+    for line in lines:
+        m = _FIELD.match(line)
+        if m:
+            fields[m.group(1).strip().lower()] = m.group(2)
+
+    state_text = fields.get("mode/state", "?")
+    state = state_text.split()[0] if state_text.split() else "?"
+    fm = re.search(r"\[FAULT:\s*([^\]]+)\]", state_text)
+    fault = fm.group(1).strip() if fm else None
+    if state == "FAULT" and not fault:
+        fault = "unknown"
+
+    def num(key):
+        m = re.search(_NUM, fields.get(key, ""))
+        return float(m.group(1)) if m else None
+
+    enc = fields.get("encoder", "")
+    duty = num("motor duty")
+
+    return {
+        "state": state,
+        "pos": num("position") or 0.0,
+        "target": num("target") or 0.0,
+        "unit": "deg",
+        "travel": None,
+        "homed": False,
+        "pwm": 0,
+        "duty": int(duty) if duty is not None else 0,
+        "encoder_ok": "[OK]" in enc,
+        "limits": "..",
+        "hz": 0.0,
+        "at_hard_stop": False,
+        "fault": fault,
+        "kill": fields.get("kill switch", "").startswith("THROWN"),
+        "raw": "\n".join(lines),
+    }
+
 
 def _as_int(value):
     try:

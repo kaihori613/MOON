@@ -274,9 +274,10 @@ buys nothing measurable. Either switch to a metric that does not saturate, or
 accept that anywhere in the flat region is a valid answer — which, for a
 geostationary bird you only peak once, it is.
 
-## Peaking on SDR SNR with `actuator_v2`
+## Peaking on SDR SNR with `controller_final`
 
-`snr_peak.py` closes the outer loop. It drives `actuator_v2` through
+`snr_peak.py` closes the outer loop. It drives `controller_final`'s
+`controller_v1` (or the archived `actuator_v2`, which speaks the same `g`) through
 `peak.sweep()` with `g <deg>` targets, and reads SNR from the RTL-SDR with
 `iq_metric.py` at each point once the PID has landed. `moon_yaw.py` cannot do
 this: it speaks `actuator_v1`, whose `g` takes reed counts.
@@ -330,7 +331,7 @@ The two commands above, seeds 1000..1199:
 | one pass | 0.303° | 0.672° | **−0.290°** |
 | two passes | 0.037° | 0.190° | +0.009° |
 
-- **Before anything moves**, it refuses a sketch that isn't `actuator_v2`, a
+- **Before anything moves**, it refuses a sketch that doesn't position in degrees, a
   controller that is already faulted, a range past the ±13° soft limit, and an
   SDR that won't deliver samples.
 - **During the sweep**, a move that lands more than 0.6° from its target aborts
@@ -523,7 +524,7 @@ queueing up a pile of moves and overshooting.
 `moon_yaw.py`'s serial side has no simulator any more — it belonged to
 `actuator_system/`, which was deleted in favour of `actuator_v1/`, and is
 recoverable from git history if that becomes painful. `snr_peak.py
---simulate` covers the `actuator_v2` loop instead, with a fake dish standing in
+--simulate` covers the degree-based loop instead, with a fake dish standing in
 for both the actuator and the SDR.
 
 Everything else runs under pytest with no hardware, from `host/` with the
@@ -550,14 +551,15 @@ well, because by then the signal is the size of the noise's own scatter.
 | file | |
 |---|---|
 | `moon_yaw.py` | entry point for `actuator_v1`: automatic cycle, then manual tuning |
-| `snr_peak.py` | entry point for `actuator_v2`: peak on SDR SNR, then check against it |
+| `snr_peak.py` | entry point for `controller_final`: peak on SDR SNR, then check against it |
 | `iq_metric.py` | live SNR from the RTL-SDR, in the shape `peak.sweep()` reads |
 | `sweep_plot.py` | `snr_peak.py --plot`: the sweep as a chart (needs matplotlib) |
 | `geometry.py` | look angles to a geostationary satellite; linkage models |
-| `link.py` | serial transport, speaks the sketch's existing console protocol |
+| `link.py` | serial transport, speaks the sketch's existing console protocol (reads `controller_v1`'s status block and the older one-line status) |
 | `config.py` | site, linkage and trim persistence |
 | `keys.py` | cross-platform single-keypress reader |
 | `test_geometry.py` | self-checks for the math |
+| `test_link.py` | `controller_v1` status parsing |
 | `test_snr_peak.py` | the outer loop's safety rules, against a fake link and dish |
 | `test_check_pointing.py` | when an SNR drop is real enough to call for a re-peak |
 | `test_iq_metric.py` | both SNR estimators and `SdrSnrMetric` on synthetic IQ |

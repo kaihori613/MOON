@@ -1,9 +1,10 @@
 # Wiring — Rev B
 
-The hardware `actuator_v2/` expects. One brushed DC linear actuator on one
-H-bridge, positioned against an **absolute encoder on the yaw pivot**, with
-the reed switch kept as a health witness and travel bounded by ±15° limit
-switches that the firmware reads, backed by the actuator's own internal cams.
+The hardware `controller_final/` expects (and `archive/actuator_v2/` before it; the pin map is the same). One brushed DC linear actuator on one
+H-bridge, positioned against an **absolute encoder on the yaw pivot**. Travel
+is bounded by the actuator's own internal cams; the ±15° limit switches that
+`actuator_v2` read have been **removed from the design** (see *Travel limits*).
+The reed switch and the reference switch are not fitted on this build.
 
 **Nothing on this page has been built.** Rev A — the reed-counting design —
 is still in git history and `actuator_v1/` still runs it.
@@ -17,7 +18,7 @@ is still in git history and `actuator_v1/` still runs it.
 | Bridge | L298N | L298N channel B **burned** (see below); the bench now runs a BTS7960 module ("HW-039"), `MOTOR_DRIVER` selects the G2 when it arrives |
 | Reed | the position sensor | motion witness only |
 | IMU | MPU6050 planned | dropped |
-| Limits | actuator's internal cams only | ±15° limit switches read by the firmware, plus the actuator's own cams |
+| Limits | actuator's internal cams only | actuator's internal cams, found by the encoder stall check (`controller_final`). `actuator_v2` also had ±15° limit switches; they were removed |
 
 Three things drove it. The reed had no direction and sat on the motor side of
 the leadscrew backlash, so it measured the wrong quantity in the wrong place.
@@ -39,8 +40,8 @@ L298N is a 2 A part with a 2–3 V drop being asked to run a jack at 25 V.
 | D10 | HW-039 **LPWM** (retract) | PWM, Timer1 |
 | D11 | Buzzer | Via a transistor |
 | D12 | *(L298N IN4 — unused now)* | free, since the L298N is off the board |
-| A0 | Limit switch 1, +15° | Microswitch COM–NC to GND, signal only. The one reached while **extending** — check it, see below |
-| A1 | Limit switch 2, −15° | Microswitch COM–NC to GND, signal only |
+| A0 | free | Was limit switch 1, +15°, in `actuator_v2`. Switches removed |
+| A1 | free | Was limit switch 2, −15°, in `actuator_v2`. Switches removed |
 | A2 | **Home (reference) switch** | Mid-travel, NO to GND. Not a stop — see below. `USE_REF_SWITCH 1` |
 | A3 | free | The G2's current sense if that driver is ever fitted |
 | A4 | I2C SDA | AS5600 at 0x36, through a level shifter |
@@ -51,12 +52,10 @@ Every switch input uses the filter in *Switch inputs* below, and
 `INPUT_PULLUP` stays on as well. There is no separate stop button; the kill
 switch stops everything. `USE_STOP_BUTTON` puts one on A3 if it is ever added.
 
-**Check which limit is which before any powered move.** Trip each limit
-switch by hand and send `s`: the extend-side switch must light the `+` in
-`lim=`. If it lights the `-`, swap `PIN_LIM_POS` and `PIN_LIM_NEG` in
-`Config.h`. Swapped, the firmware blocks the direction that escapes a limit
-and allows the one that drives further in — and nothing else stops it short
-of the actuator's internal cams.
+**There are no limit switches to check.** `controller_final` builds with
+`USE_LIMIT_SWITCHES 0`; if switches are ever refitted on A0/A1, the old
+check (trip each by hand, the extend-side one must light `+` in `lim=`) is in
+this file's git history.
 
 **I2C is A4/A5 and cannot be moved.** `Wire` on a 328P is tied to that
 peripheral. An encoder on any other pin will not enumerate.
@@ -161,32 +160,29 @@ up to 3.3 V. Don't run it direct and rely on it working on the bench.
 
 ## Travel limits
 
-Three layers:
+**The limit switches are gone.** `actuator_v2` had three layers: a ±13° soft
+limit, ±15° microswitches on the pivot, and the actuator's internal cams.
+Luis's `controller_final` design removed the microswitches and has no soft
+limit. What bounds travel now:
 
-1. **Soft limit**, ±13° in `Config.h`, refused before a move starts
-2. **Limit switches** at ±15° on the pivot, on A0 and A1. Signal only: they
-   tell the firmware, which stops the motor and refuses to drive further in
-3. **The actuator's own internal cams** at the ends of the stroke, which cut
-   motor current inside the housing and have their own bypass diodes
+1. **The actuator's own internal cams** at the ends of the stroke, about ±59°
+   at the dish (`TRAVEL_HALF_DEG`). They cut motor current inside the housing
+   and have their own bypass diodes. This is the only hard stop.
+2. **The encoder stall check.** If the motor is driven and the dish moves
+   fewer than 4 counts (0.35°) in 5 s, a `g`/`+`/`-` move faults with
+   `stall` and the motor is cut; a button or `e`/`r` jog just stops. This is
+   how the firmware notices it has reached a cam.
+3. **Calibration bounds.** `c y` only adopts a zero if the measured span is
+   118° ± 12°, so a sweep that stalls early cannot save a bad zero.
+4. **Host-side limit.** `host/snr_peak.py` refuses sweeps past ±13°. Nothing
+   in the firmware does: `TARGET_LIMIT_DEG = 179` only rejects numbers the
+   angle maths can't represent.
+5. **The kill switch** (D7) and the watchdog, for when everything else fails.
 
-Normal operation should never reach layer 2. A limit trip means something
-went wrong, not "Tuesday".
-
-**The ±15° switches do not cut motor current.** They carry only the pin's
-signal, so stopping at ±15° depends on the firmware running. If the sketch
-hangs or the bridge fails on, nothing stops the boom until the actuator's
-internal cams at the end of the stroke. That is the reason for a hardware way
-to cut the 25 V (see *Kill switch*).
-
-**Microswitch contacts: use COM and NC.** Wired NC to GND, a broken wire
-reads as a tripped limit rather than as permission to keep going. That is what
-`LIMITS_NORMALLY_CLOSED 1` expects. With COM and NO instead, set it to 0 —
-it works, but a broken wire then silently removes that limit.
-
-**Put the switches on the pivot, not on the rod.** ±15° of boom is not a fixed
-amount of rod travel — the linkage is a triangle, so the ratio changes along
-the stroke. Switches on the pivot measure the angle directly and stay correct
-everywhere; switches on the rod would only be right at one extension.
+So a typo like `g 50` from the console drives the dish most of the way to a
+cam, and `g 90` drives into one until the stall check faults. If that matters,
+set `TARGET_LIMIT_DEG` to the useful range in `Config.h`; its comment
+already suggests it.
 
 ## The reference switch — designed, probably not needed
 
@@ -246,11 +242,11 @@ known bearing, then `z` and `w`.
 
 ## Hard stops
 
-The ±15° limit switches are purely protective. `actuator_v2` treats driving
-into one as a **fault**, not a waypoint: the soft limit at ±13° should have
-stopped the move first, so reaching a limit means something went wrong. Clear
-it with `k` and jog away — the firmware blocks the direction that would go
-further in and allows the one that escapes.
+The actuator's internal cams are the only hard stops. `controller_final`
+finds them with the encoder stall check: a commanded move that stalls against
+one faults (`stall`); clear it with `k` and move back. Holding a panel button
+into the end of travel just stops, which is normal. Calibration (`c y`)
+drives into both cams on purpose.
 
 ## Kill switch
 
@@ -340,13 +336,11 @@ to sit where the pin reads it:
 | D3 | Extend push button | NO |
 | D4 | Retract push button | NO |
 | D7 | Kill push button | NO |
-| A0 | Limit switch 1, +15° | NC (COM–NC) |
-| A1 | Limit switch 2, −15° | NC (COM–NC) |
 | A2 | Home (reference) switch | NO |
 
 Closed, the pin sits at about 0.2 V (5 V × 220 / 4920), a solid LOW. It falls
-in about 20 µs and rises in about 0.5 ms, so the kill button and the limits
-still act at once and the buttons' 25 ms debounce is untouched. The 220 Ω also
+in about 20 µs and rises in about 0.5 ms, so the kill button
+still acts at once and the buttons' 25 ms debounce is untouched. The 220 Ω also
 limits the capacitor's discharge through the contacts and protects the pin
 from a spike on an outdoor wire. Return each switch to the **Arduino's** GND,
 never the driver's.
@@ -418,13 +412,9 @@ included. None of them blocks the loop. Set `USE_BUZZER` to 0 if nothing is fitt
    you.
 4. **Wire the two grounds to the supply negative separately.**
 5. **Fit C1 and C2 at the driver's supply terminals**, watching C1's polarity.
-6. **Limit switches.** Trip each by hand and check `lim=` in `s` (see the
-   pin map). Then jog slowly onto each one and confirm the firmware stops
-   there and still lets you jog back off. After this, nothing should reach a
-   limit again in normal use.
-7. **Fit the reference switch** somewhere the boom crosses but never parks,
-   and run `H` to adopt it. Note the lobe+hysteresis figure it prints — that
-   is the number `REF_DRIFT_WARN_DEG` has to sit above.
-8. **`actuator_v2/` with the loop disabled** — jog with `e`/`r` only, and
+6. **`controller_final/`, jogs only** — `e`/`r` and the panel buttons, and
    watch `m` to confirm the encoder moves the way you expect under power.
+7. **Jog into each cam stop** and confirm the dish stops there (`not moving --
+   end of travel?`) and jogs back off.
+8. **Calibrate with `c y`**, check the span it prints is near 118°, then `w`.
 9. **Then tune.** The procedure is in the README.
