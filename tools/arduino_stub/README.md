@@ -1,6 +1,6 @@
 # Arduino stub headers
 
-Just enough of `Arduino.h`, `Wire.h` and `EEPROM.h` to let a host `g++`
+Just enough of `Arduino.h`, `Wire.h`, `EEPROM.h` and `avr/wdt.h` to let a host `g++`
 syntax-check these sketches. Not a simulator and not a substitute for the real
 toolchain: no AVR sizes, no flash figures, and nothing here executes.
 

@@ -77,3 +77,14 @@ long map(long, long, long, long, long);
 static const uint8_t A0=14, A1=15, A2=16, A3=17, A4=18, A5=19, A6=20, A7=21;
 // AVR-libc, pulled in by the real Arduino.h on AVR targets.
 char* dtostrf(double, signed char, unsigned char, char*);
+// AVR bits the real core pulls in via <avr/io.h> and <math.h>: the reset-cause
+// register and its flags, _BV, and isfinite in the global namespace.
+using std::isfinite;
+#ifndef _BV
+#define _BV(bit) (1 << (bit))
+#endif
+extern volatile uint8_t MCUSR;
+#define PORF  0
+#define EXTRF 1
+#define BORF  2
+#define WDRF  3
