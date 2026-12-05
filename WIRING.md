@@ -340,7 +340,7 @@ to sit where the pin reads it:
 
 Closed, the pin sits at about 0.2 V (5 V × 220 / 4920), a solid LOW. It falls
 in about 20 µs and rises in about 0.5 ms, so the kill button
-still act at once and the buttons' 25 ms debounce is untouched. The 220 Ω also
+still acts at once and the buttons' 25 ms debounce is untouched. The 220 Ω also
 limits the capacitor's discharge through the contacts and protects the pin
 from a spike on an outdoor wire. Return each switch to the **Arduino's** GND,
 never the driver's.
