@@ -129,13 +129,13 @@ What to do with it next: [snr-bringup.md](snr-bringup.md).
 
 ## 6. The Arduino
 
-Flashing `actuator_v2` uses the **Arduino IDE 2** from
-<https://www.arduino.cc/en/software>. Open `actuator_v2/actuator_v2.ino`,
+Flashing `controller_final` uses the **Arduino IDE 2** from
+<https://www.arduino.cc/en/software>. Open `controller_final/controller_v1.ino`,
 select your board and port, and upload. The port appears in Device Manager
 under *Ports (COM & LPT)* when the board is plugged in. It's the same `COMx`
 that `snr_peak.py --port` takes.
 
-Before flashing, check `MOTOR_DRIVER` in `actuator_v2/Config.h` matches the
+Before flashing, check `MOTOR_DRIVER` in `controller_final/Config.h` matches the
 driver actually wired (`DRV_HW039` on this build), and read the bring-up
 cautions in [WIRING.md](../WIRING.md).
 

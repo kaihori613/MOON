@@ -87,7 +87,7 @@ line's fields, the boot banner), say so in the PR. `host/link.py` and
   coordinates and trim) and `host/pointing.json` (your dish's peak) are
   gitignored, as are the `host/sweep*.png` charts.
 - **Mirrored constants must match.** `host/snr_peak.py` keeps its own copies of
-  `SOFT_LIMIT_DEG` and `DEADBAND_DEG` from `actuator_v2/Config.h`. Change one,
+  `SOFT_LIMIT_DEG` and `DEADBAND_DEG` from `archive/actuator_v2/Config.h`. Change one,
   change both. Its `BEAMWIDTH_DEG = 12` matches the figure in `Config.h`'s
   comments, which is a calculation for a 1 m dish at 1694 MHz, not a
   measurement.

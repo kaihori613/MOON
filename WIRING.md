@@ -1,6 +1,6 @@
 # Wiring — Rev B
 
-The hardware `actuator_v2/` expects. One brushed DC linear actuator on one
+The hardware `controller_final/` expects (and `archive/actuator_v2/` before it; the pin map is the same). One brushed DC linear actuator on one
 H-bridge, positioned against an **absolute encoder on the yaw pivot**, with
 the reed switch kept as a health witness and travel bounded by ±15° limit
 switches that the firmware reads, backed by the actuator's own internal cams.

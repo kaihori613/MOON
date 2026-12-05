@@ -9,12 +9,14 @@ the host-side pointing tools, not the SDR/decode chain itself.
 
 ## Status
 
-**`actuator_v2/` is the active sketch.** Closed loop on yaw angle using an
-AS5600 absolute encoder on the pivot, ±15° limit switches read by the
-firmware (signal only — the actuator's own internal cams are the hard
-stop), a kill switch, and a reed switch kept only as a motion witness (it
-no longer measures position; see the sketch's own comments for why). Full
-pin map, wiring notes and bring-up cautions: [WIRING.md](WIRING.md).
+**`controller_final/` is the active sketch** (`controller_v1.ino`, by Luis).
+It grew out of `actuator_v2` (now in `archive/`): same pins, same EEPROM
+layout, same `g <deg>` console. It closes the loop on yaw angle using the
+AS5600 absolute encoder on the pivot, and calibrates its travel from the
+actuator's own built-in cam switches (`c y`) instead of the ±15° limit
+switches, which are compiled out (`USE_LIMIT_SWITCHES 0`), along with the reed and
+reference switches. A kill switch and the panel buttons stay. Full pin map,
+wiring notes and bring-up cautions: [WIRING.md](WIRING.md).
 
 **Motor driver: HW-039 (BTS7960)**, as of the L298N burning out — both
 channels, on two different boards, the same way. See
@@ -22,10 +24,15 @@ channels, on two different boards, the same way. See
 why, and the voltage-margin caution right below it before trusting the
 HW-039 at this rail either.
 
-**The PID/encoder loop works on hardware, but not yet from this repo.** Luis
-([@lonulu](https://github.com/lonulu)) has `actuator_v2` holding angle on his
-bench, with local changes that are still to come in as a pull request. Until
-that merges, the copy here has only been syntax-checked, never run on hardware.
+**The PID/encoder loop works on hardware.** Luis
+([@lonulu](https://github.com/lonulu)) has `controller_v1` holding angle on his
+bench; it merged in #4.
+
+**The host tools don't speak `controller_v1` yet.** `host/link.py` parses
+`actuator_v2`'s one-line `state=… unit=deg` status, and `controller_v1`
+prints a multi-line status box, so `snr_peak.py` and `moon_yaw.py` refuse
+it. Until `link.py` learns the new format, flash `archive/actuator_v2` for
+host-driven runs.
 
 **`host/`** is the Python side: compute where a geostationary satellite is
 from your coordinates, drive the actuator there over USB, and close the loop
@@ -58,7 +65,7 @@ HW-039 one should have been checked against before it went on the bench.
 ## `archive/`
 
 Sketches whose bring-up job is done and whose working knowledge now lives
-in `actuator_v2` and `WIRING.md`. Nothing here is deleted outright — this
+in `controller_final` and `WIRING.md`. Nothing here is deleted outright — this
 project's policy is to archive, not delete, after `actuator_system/` was
 deleted outright once and had to be recovered from git history, twice.
 
@@ -70,6 +77,7 @@ deleted outright once and had to be recovered from git history, twice.
 | `as5600_test/` | magnet check, count direction, wrap check |
 | `switch_test/` | buttons, ±15° limit switches and the home switch, exercised in isolation before wiring into `actuator_v2` |
 | `reed_switch_test/` | the reed-as-position-sensor bench, from before the AS5600 replaced that approach entirely |
+| `actuator_v2/` | Rev B: AS5600 encoder, PID on angle, ±15° limit switches. Superseded by `controller_final`, which was built from it. Still the sketch the host tools speak to (see Status) |
 | `actuator_v1/` | Rev A: reed-counted position, superseded by `actuator_v2`'s absolute encoder. Design rationale worth keeping lives in [docs/design-notes.md](docs/design-notes.md) |
 | `actuator_test/`, `l298n_test/` | early L298N/motor bring-up, superseded by `actuator_v1` |
 | `cam_switch_test/` | cam end-stop repeatability |

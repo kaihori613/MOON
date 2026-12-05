@@ -32,7 +32,9 @@ python -c "from link import ActuatorLink; print(ActuatorLink.list_ports())"
 
 ## 1. The actuator alone
 
-Flash `actuator_v2` and open a serial monitor at 115200 baud.
+Flash `archive/actuator_v2` and open a serial monitor at 115200 baud. The host
+tools below still speak `actuator_v2`'s status format, not `controller_final`'s
+(see the README's Status section).
 
 | type | pass |
 |---|---|

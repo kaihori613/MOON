@@ -45,7 +45,7 @@ from iq_metric import GOES18_HRIT_HZ, IqMetricError, SdrSnrMetric
 from iq_snr import parse_gain
 from peak import PointingReference, check_pointing, fit_peak, sweep
 
-# Mirrors of actuator_v2/Config.h. The sketch enforces its own copy of the
+# Mirrors of archive/actuator_v2/Config.h. The sketch enforces its own copy of the
 # soft limit, but a target past it is not merely refused: it latches
 # fault=range, and every status reads as faulted until 'k'. So refuse here,
 # before anything is sent.
@@ -57,7 +57,7 @@ DEADBAND_DEG = 0.25
 # reading taken there would be credited to the wrong angle.
 LAND_TOL_DEG = 0.6
 
-BEAMWIDTH_DEG = 12.0        # 1 m dish at 1694 MHz, as in actuator_v2/Config.h
+BEAMWIDTH_DEG = 12.0        # 1 m dish at 1694 MHz, as in archive/actuator_v2/Config.h
 
 # The refining pass: half a beamwidth either side of the coarse peak, at half
 # the coarse step. Narrower would be worse, not better -- see refine_range().

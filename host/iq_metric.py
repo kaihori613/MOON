@@ -21,7 +21,7 @@ one level up. docs/snr-bringup.md has the order.
     python3 iq_metric.py --noise --seconds 120             noise floor
 
 Frequency defaults to 1694.1 MHz, GOES-18 HRIT -- the same number the
-beamwidth math in actuator_v2/Config.h and host/README.md already assume.
+beamwidth math in archive/actuator_v2/Config.h and host/README.md already assume.
 Override with --freq for anything else.
 """
 
