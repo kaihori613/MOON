@@ -30,18 +30,24 @@ cautions: [WIRING.md](WIRING.md).
   stop is recognised by the encoder ceasing to move, so no limit switches are
   needed. A sweep whose span doesn't look like the real travel (±59°, within
   12°) is thrown away instead of saved. `z` sets zero by hand instead.
-- **Protects the hardware.** It faults and cuts the motor on a stall, on a
-  linkage problem (motor running but the angle not changing), on lost encoder
-  readings, on the kill switch (D7), and on a failed calibration. The fault
+- **Protects the hardware.** It faults and cuts the motor on a stall (driven,
+  but the encoder hasn't moved in 5 s), on lost encoder readings, on the kill
+  switch (D7), and on a failed calibration. The fault
   latches until `k` clears it. A watchdog resets the board if the sketch ever
   hangs, and the reset cause is reported at boot.
 - **Works without a laptop.** The extend and retract panel buttons jog the dish
   (ramping up after a short hold), and a buzzer beeps on events. Pressing a
   button takes over from serial commands.
-- **Leaves out what this build doesn't have.** The reed switch, the ±15° limit
-  switches, the reference switch and the step test are compiled out by
-  `USE_*` switches in `Config.h` and can be turned back on. Targets are only
-  refused past ±179°: the cam stops are the travel limit.
+- **No limit switches.** Luis removed the ±15° limit switches from the
+  design. The actuator's internal cams are the ends of travel (about ±59°),
+  and the encoder stall check is what notices the dish has reached one.
+  There is no soft limit in the firmware: targets are only refused past
+  ±179°, a range check, not a travel limit. See
+  [WIRING.md](WIRING.md#travel-limits).
+- **Leaves out what this build doesn't fit.** The reed switch, the reference
+  switch and the step test are compiled out by `USE_*` switches in
+  `Config.h`. The limit-switch code is still there behind
+  `USE_LIMIT_SWITCHES`, off, in case switches are ever refitted.
 
 Serial console at 115200 baud: `?` lists every command, `s` prints status,
 `L` streams the live angle, `m` checks the encoder magnet, and Enter or `x`
