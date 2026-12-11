@@ -30,6 +30,8 @@ the files here.
   (Uno, L298N, MPU-style IMU, three buttons, buzzer), the hardware
   the abandoned `firmware/actuator_v1_imu/` was written for
 - `Azimuth_Protractor-Page.pdf`: a printable azimuth protractor
+- `cantenna-feed-mount-v2-drawing.pdf`: drawing of the Cantenna Feed
+  Mount V2 assembly (Jul 2026)
 
 ## firmware/actuator_v1_imu/
 
