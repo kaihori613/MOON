@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><!-- frame-runtime --><script>window.__FRAME_PREAMBLE={"v":1,"capabilities":{"artifact":"artifact.BB12_bB_.js","assets":"assets.8Gk803W0.js","comments":"comments.hEoja5zd.js","db":"db.DoKNwgX8.js","downloads":"downloads.th1YuAIk.js","embed":"embed.eqL6deQM.js","endpoints":"endpoints.CooJFPzL.js","mcp":"mcp.Ch3NPscy.js","network":"network.B5UA9Su4.js","permissions":"permissions.BNySkLV5.js","room":"room.Dc3WDo3b.js","sample":"sample.C2869FGz.js","self":"artifact.BB12_bB_.js","user":"user.BpKav-Rf.js"},"transforms":"_transforms.CFvxlJPo.js","comments":"_comments.CZyY2kKd.js","translate":"_translate.5HCW4BJh.js","ldx":"_ldx.DN_oVYra.js"}                                                                                                                                                                                                                                                                                        </script><script>(function(){"use strict";var St=["light","dark","system"],At=/^[A-Za-z0-9_-]{1,64}$/,$e=/^[a-zA-Z_:][a-zA-Z0-9_:.-]{0,127}$/,kt=new Set(["class","hidden","value","checked","style","title","alt","placeholder","lang","dir","role","tabindex","disabled","readonly","contenteditable","open","colspan","rowspan"]);function Tt(t){const e=t.toLowerCase();return e.startsWith("data-")||e.startsWith("aria-")||kt.has(e)}var Xe="data-ldx-props";function Rt(t,e){if(e.toLowerCase()===Xe)return!0;const n=t.getAttribute(Xe);if(n===null)return!1;try{const o=JSON.parse(n);if(o===null||typeof o!="object"||Array.isArray(o))return!0;const l=e.toLowerCase();return Object.keys(o).some(a=>a.toLowerCase()===l)}catch{return!0}}var Dr="http://www.w3.org/1999/xhtml",Ot="http://www.w3.org/2000/svg",Lt=new Set(["script","style","iframe","noscript","noframes","noembed","xmp","plaintext","template","title","textarea","object","embed"]),Pt=new Set(["script","style"]);function Mt(t){const e=t.localName.toLowerCase();return t.namespaceURI==="http://www.w3.org/1999/xhtml"?!Lt.has(e):t.namespaceURI===Ot?!Pt.has(e):!1}function ke(t,e){return t===e||(t===160||t===32)&&(e===160||e===32)}function Nt(t,e){const n=t.length,o=e.length;let l=0;for(;l<n&&l<o&&ke(t.charCodeAt(l),e.charCodeAt(l));)l++;let a=0;for(;a<n-l&&a<o-l&&ke(t.charCodeAt(n-1-a),e.charCodeAt(o-1-a));)a++;return{p:l,s:a}}function Ct(t,e){const n=t.firstChild;if(t.childNodes.length!==1||n===null||n.nodeType!==Node.TEXT_NODE){t.textContent=e;return}const o=n.data,l=o.length,a=e.length,{p:f,s:d}=Nt(o,e);f===l&&d===0&&l===a||n.replaceData(f,l-f-d,e.slice(f,a-d));const _=n.data,m=t.ownerDocument.getSelection?.()??null,y=m!==null&&m.rangeCount>0&&(m.anchorNode===n||m.focusNode===n)?{anchor:m.anchorNode,anchorOffset:m.anchorOffset,focus:m.focusNode,focusOffset:m.focusOffset}:null;let A=-1,p=-1;for(let w=0;w<_.length&&w<e.length;w++){const R=_.charCodeAt(w),L=e.charCodeAt(w);R!==L&&ke(R,L)&&(A<0&&(A=w),p=w)}const v=A>=0;if(v&&n.replaceData(A,p-A+1,e.slice(A,p+1)),v&&y!==null&&y.anchor!==null&&y.focus!==null)try{m.setBaseAndExtent(y.anchor,y.anchorOffset,y.focus,y.focusOffset)}catch{}}var jt=new Set(["html","head","body","frameset"]);function It(t){return t.namespaceURI==="http://www.w3.org/1999/xhtml"&&jt.has(t.localName)}function xt(t){if(t===null||typeof t!="object")return!1;const e=t;if(typeof e.target!="string"||!At.test(e.target)||e.text!==void 0&&typeof e.text!="string")return!1;if(e.attrsSet!==void 0){if(e.attrsSet===null||typeof e.attrsSet!="object")return!1;for(const[n,o]of Object.entries(e.attrsSet))if(!$e.test(n)||typeof o!="string")return!1}if(e.attrsRemoved!==void 0){if(!Array.isArray(e.attrsRemoved))return!1;for(const n of e.attrsRemoved)if(typeof n!="string"||!$e.test(n))return!1}return!0}function Ft(t,e){if(t===null||typeof t!="object")return!1;const{seq:n,elements:o}=t;if(typeof n!="number"||!Number.isSafeInteger(n)||!Array.isArray(o)||o.length===0||o.length>64)return!1;for(let l=0;l<o.length;l++)if(!e(o[l]))return!1;return!0}function Dt(t){return t===null||typeof t!="object"?!1:Ft(t.__frame_patch,xt)}function Ht(t){if(t===null||typeof t!="object")return!1;const e=t.__frame_init;return e!==null&&typeof e=="object"}function qt(t){return t!==null&&typeof t=="object"&&t.__frame_size_poke===!0}function Bt(t){if(t===null||typeof t!="object")return!1;const e=t.__frame_host_visible;return e!==null&&typeof e=="object"&&typeof e.visible=="boolean"}function Ut(t){if(t===null||typeof t!="object")return!1;const e=t.__frame_theme;if(e===null||typeof e!="object")return!1;const n=e.theme;return typeof n=="string"&&St.includes(n)}var zt=["ok","empty","snapshot_error","snapshot_timeout","unclonable","oversize","unavailable","restore_error","withheld"],Kt=["TypeError","RangeError","ReferenceError","SyntaxError","DataCloneError","QuotaExceededError","AbortError","TimeoutError","SecurityError","Error","other"];function Wt(t){return typeof t=="string"&&Kt.includes(t)?t:"other"}var $t=Object.freeze({until:null,now:!1}),Xt="__claude_hot",Yt="__claude_hot_in",Gt=/^__claude_hot(?:_in)?(?::|$)/,Ye=/^[0-9a-z]{1,32}$/,Te=t=>t===void 0?Xt:"__claude_hot:"+t,ne=t=>t===void 0?Yt:"__claude_hot_in:"+t;function Vt(t){let e=null;try{e=H(JSON.parse(t)?.hot)}catch{return null}return e===null||typeof e.k!="string"||!Ye.test(e.k)?null:oe(e.g)?{k:e.k,g:e.g}:{k:e.k}}var Hr=262144,Jt=3e3,Ge=/^[a-z0-9._:-]{1,64}$/,Zt=["none","hot-restart","hard-reload"],Qt=["asset","doc","added","removed"],er=1500,tr=/^[0-9a-f]{64}$/;function H(t){return t!==null&&typeof t=="object"?t:null}function oe(t){return typeof t=="number"&&Number.isInteger(t)&&t>=0&&t<2**31}function Ve(t){return t===void 0||typeof t=="number"&&Number.isFinite(t)}function rr(t){return t===void 0||typeof t=="string"&&Ge.test(t)}function Je(t){const e=H(t);return e!==null&&(e.until===null||typeof e.until=="number"&&Number.isFinite(e.until))&&typeof e.now=="boolean"}function Re(t){const e=H(t);return e!==null&&typeof e.ver=="string"&&e.ver.length<=128&&Ve(e.seq)&&typeof e.handoff=="string"&&zt.includes(e.handoff)&&rr(e.note)}function nr(t){const e=H(t);return e!==null&&oe(e.gen)&&(e.phase==="final"||e.phase==="pending")&&(e.from===null||Re(e.from))}function or(t){const e=H(t);return e!==null&&e.kv===1&&oe(e.gen)&&Re(e.from)&&Object.hasOwn(e,"data")}function ar(t){const e=H(t);return e!==null&&e.__frame_hot_snapshot===!0&&oe(e.gen)&&typeof e.timeoutMs=="number"&&e.timeoutMs>=0&&e.timeoutMs<=6e4&&(e.handoff===void 0||typeof e.handoff=="boolean")&&(e.deadline===void 0||Je(e.deadline))&&Ve(e.seq)&&(e.note===void 0||typeof e.note=="string")&&(e.key===void 0||typeof e.key=="string")}function lr(t){const e=H(t);return e!==null&&e.__frame_hot_start===!0&&oe(e.gen)&&Re(e.from)}function Ze(t){const e=H(t);return e!==null&&typeof e.ver=="string"&&e.ver.length<=128&&Number.isFinite(e.seq)}function Qe(t){if(t==null||typeof t=="string")return!0;const e=H(t);return e!==null&&typeof e.doc=="string"&&typeof e.profile=="string"}function sr(t){const e=H(t);return e!==null&&typeof e.path=="string"&&Qt.includes(e.kind)&&Qe(e.from)&&Qe(e.to)}function ir(t){return t===null?null:Object.freeze(t.filter(sr))}function cr(t){const e=H(t);return e!==null&&e.__frame_hot_update===!0&&Number.isFinite(e.id)&&Ze(e.from)&&Ze(e.to)&&(e.changed===null||Array.isArray(e.changed))&&Zt.includes(e.required)&&Je(e.deadline)&&typeof e.verdictTimeoutMs=="number"&&e.verdictTimeoutMs>=0&&e.verdictTimeoutMs<=6e4&&(e.preflight===void 0||typeof e.preflight=="string"&&tr.test(e.preflight))}var V=/^[\w.-]+\.js$/;function ur(t,e,n){return n?"inert":typeof e=="string"&&V.test(e)?t?[e]:"inert":t?"inert":"framed"}var et=Object.freeze({[Symbol("claude.hot.restart")]:!0});function tt(t,e){let n;try{n=t??sessionStorage}catch{return null}const o=Te(e?.k),l=ne(e?.k);let a=null;try{a=n.getItem(o)}catch{}try{n.removeItem(o)}catch{}try{const d=[];for(let _=0;_<n.length;_++){const m=n.key(_);m!==null&&m!==l&&Gt.test(m)&&d.push(m)}for(const _ of d)n.removeItem(_)}catch{}let f=null;if(a!==null&&!(e!==null&&e.g===void 0))try{const d=JSON.parse(a);or(d)&&(e===null||d.gen===e.g)&&(f=d)}catch{}if(f===null)try{n.removeItem(l)}catch{}return f}function fr(){const t=/^\/_f\/([^/]{1,128})\//.exec(location.pathname);return t?t[1]:""}var de="{}";function ae(t){if(!t)return null;const e={ver:t.ver,handoff:t.handoff};return t.seq!==void 0&&(e.seq=t.seq),t.note!==void 0&&(e.note=t.note),e}function rt(t,e){return t!==null&&t.note===void 0&&e?.note!==void 0?{...t,note:e.note}:t}function nt(t){const e=t?.k;return e!==null&&typeof e=="object"?e:void 0}function dr(t,e,n,o=null){const l=setTimeout,a=clearTimeout,f=queueMicrotask,d=performance.now.bind(performance),_=new TextEncoder,m=fr();let y=null;try{y=sessionStorage}catch{}const A={storage:y,fetch:typeof fetch=="function"?fetch.bind(globalThis):null,entry:location.origin+location.pathname+location.search,ver:m,key:o?.k};let p=o?.k;const v=typeof requestAnimationFrame=="function"?requestAnimationFrame:r=>l(()=>r(d()),16);let w=e?.data??{},R=ae(e?.from),L=e?.gen??0,h=e!==null,k=!1,b=!1,j=null,le=!1;const se=new AbortController;let ie=null,I=null,Z=null,ge=!1,ce=()=>{};const s=new Promise(r=>{ce=r});let g=!1,E=!1,x=!1,N,T=null,P=!1,Q=!1;const ue=r=>{for(const i of[Te(r),ne(r)])try{y?.removeItem(i)}catch{}},F=(r,i)=>{try{i!==null&&n.post(r,i)}catch{}},u=()=>{const r={__frame_hot:!0,ready:I!==null,accept:Z!==null};g&&(r.readData=!0),x&&(r.threw=!0),T?.assess&&(r.preflight=!0),F(r,j)};let ee=!1,K=!1,B=!1,te=!1;const U=()=>{ee||!le||B||(ee=!0,F({__frame_reveal_hold:!0},"*"))},we=()=>new Promise(r=>{let i,c=0;const S=C=>{if(i===void 0)i=C;else if(C!==i||++c>=8){r();return}try{v(S)}catch{r()}};try{v(S)}catch{r()}}),pt=()=>{B=!0,F({__frame_reveal_ready:!0},"*")},He=r=>{K||(K=!0,r.then(i=>i===!1?void 0:we().then(pt)))},Mr=()=>{te||!B||(te=!0,we().then(pt))},be=(r=!1)=>{if(ge||I===null||!h||!b)return;ge=!0;const i=I,c=w;f(()=>{let S=!1;try{i(c),S=!0}finally{ce(S)}}),He(r?s:n.dcl.then(()=>s))},Ee=r=>typeof r=="string"&&Ge.test(r)?r:void 0,mt=r=>{const i={__frame_hot_restart:!0},c=Ee(r?.note);c!==void 0&&(i.note=c),r?.required==="hard-reload"&&(i.required="hard-reload"),F(i,j)},_t=Object.freeze({get data(){return b||(E=!0),!h&&!g&&(g=!0,b&&u()),w},get from(){return R},get gen(){return L},signal:se.signal,snapshot(r){typeof r=="function"&&(ie=r)},ready(r){typeof r!="function"||I!==null||(I=r,U(),u(),k&&F({__frame_hot_ready:!0,gen:L},j),be())},accept(r){typeof r=="function"&&(Z=r,u())},restart(r){const i={note:r?.note,required:r?.required};if(b){mt(i);return}const c=N;N={note:Ee(c?.note)??i.note,required:c?.required==="hard-reload"||i.required==="hard-reload"?"hard-reload":void 0}}});let Se=null,yt=()=>{};const Nr=new Promise(r=>{yt=r});let Cr=null;const vt=()=>Cr??=n.dcl.then(()=>{let r=!1;try{r=Se!==null&&Se.expect()}catch{}if(!r)return;const i=Se.maxMs;return new Promise(c=>{Nr.then(c),l(c,i)})}),gt=()=>{if(!P||Q||T===null)return;Q=!0;const r=T;vt().then(()=>{try{B||r.afterStart(nt(e),!1)}catch{}})},wt=r=>{e!==null&&E&&(g=!0),w={},R=null,L=0;try{y?.removeItem(ne(o?.k))}catch{}e!==null&&!r&&He(n.dcl.then(()=>I!==null?s:void 0))},jr=()=>{P=!0,He(vt().then(()=>I!==null?s:void 0)),gt()};try{addEventListener("error",()=>{x||I!==null||(x=!0,u())})}catch{}let W=-1,qe,Be,fe=!0,Ue=!1,ze,Ae=null;const Ke=r=>{const i=Ae===null;Ae=fe&&r[0]!=="withheld"?r:["withheld",r[1],de];let c=r[0];if(fe&&c!=="withheld"){const C={ver:m,handoff:c};qe!==void 0&&(C.seq=qe),Be!==void 0&&(C.note=Be);try{if(y===null)throw new Error("no storage");y.setItem(Te(p),'{"kv":1,"gen":'+W+',"from":'+JSON.stringify(C)+(ze!==void 0?',"k":'+JSON.stringify(ze):"")+',"data":'+(c==="ok"?r[2]:de)+"}")}catch{c="unavailable"}}else{c="withheld",ue(p);try{T?.release?.()}catch{}}const S={__frame_hot_snapshotted:!0,gen:W,handoff:c,bytes:r[1]};if(r[3]!==void 0&&(S.errName=r[3]),F(S,j),i&&(c==="snapshot_error"||c==="unclonable"||c==="oversize"))try{console.warn("claude.hot: snapshot",c,r[3])}catch{}},bt=r=>{try{return Wt(r?.name)}catch{return"other"}},re=(r,i,c=0)=>Ke(i===void 0?[r,c,de]:[r,c,de,bt(i)]),Ir=r=>{if(r.gen<=W)return;const i=W>=0;if(W=r.gen,qe=r.seq,Be=Ee(r.note),typeof r.key=="string"&&Ye.test(r.key)&&r.key!==p&&(ue(p),p=r.key),fe&&=r.handoff!==!1,i){Ae!==null?Ke(Ae):Ue&&F({__frame_hot_held:!0,gen:W},j);return}se.abort();const c=Object.freeze({handoff:fe,timeoutMs:r.timeoutMs,deadline:r.deadline??$t}),S=ie,C=()=>{if(fe)try{ze=T?.capture()}catch{}if(S===null){re("empty");return}let D=!1;const $=l(()=>{D||(D=!0,re("snapshot_timeout"))},Math.max(0,c.timeoutMs));Promise.resolve().then(()=>S(c)).then(X=>{if(D)return;D=!0,a($);let Y;try{Y=JSON.stringify(X)}catch(G){re("unclonable",G);return}if(typeof Y!="string"){re("unclonable");return}let M=Y.length;try{M=_.encode(Y).length}catch{}if(M>262144){re("oversize",void 0,M);return}Ke(["ok",M,Y])},X=>{D||(D=!0,a($),re("snapshot_error",X))})};let z=null;try{z=T?.holdForIme()??null}catch{}if(z===null)C();else{Ue=!0,F({__frame_hot_held:!0,gen:W},j);const D=()=>{Ue=!1,C()};z.then(D,D)}},xr=r=>{if(!k||h||I===null||r.gen!==L)return;let i=null;try{i=tt(y,o&&{k:o.k,g:r.gen})}catch{}if(i!==null&&i.gen!==r.gen){i=null;try{y?.removeItem(ne(o?.k))}catch{}}w=i?.data??{},R=rt(ae(i?.from??r.from),ae(r.from)),i!==null&&(L=i.gen),h=!0,k=!1,be(!0);const c=nt(i);s.then(S=>{try{S&&T?.afterStart(c,!0)}catch{}})};let We=0;const Fr=r=>{const i=Z;if(i===null||r.id<=We)return;We=r.id;const c=T?.assess;if(r.preflight===void 0||c===void 0){Et(r,i);return}let S=!1;const C=$=>{S||(S=!0,a(D),r.id===We&&Et(r,i,$))},z=()=>C(c.timeout(r)),D=l(z,er+100);c.run(r,window).then(C,z)},Et=(r,i,c)=>{let S,C=!1;const z=Object.freeze({from:{ver:r.from.ver,seq:r.from.seq},to:{ver:r.to.ver,seq:r.to.seq},changed:ir(r.changed),required:r.required,deadline:r.deadline,restart(M){return S??=Ee(M?.note),C||=M?.required==="hard-reload",et},...c?.update}),D=M=>{const G={__frame_hot_verdict:!0,id:r.id};M==="applied"||M==="deferred"?G.verdict=M:M===et&&(G.verdict="restart",C&&(G.required="hard-reload"),S!==void 0&&(G.note=S)),F(Object.assign(G,c?.verdict),j)};let $=!1;const X=M=>$?!1:($=!0,a(Y),D(M),!0),Y=l(X,r.verdictTimeoutMs);Promise.resolve().then(()=>i(z)).then(X,M=>{if(X(void 0))try{console.warn("claude.hot: accept",bt(M))}catch{}})};try{t.hot===void 0&&Object.defineProperty(t,"hot",{value:_t,writable:!1,configurable:!1,enumerable:!1})}catch{}return{hot:_t,boot:A,afterConnect(){le=!0,(e!==null||I!==null)&&U()},onInit(r,i){j=i,b=!0;const c=nr(r)?r:null;c?.phase==="final"&&e!==null&&e.gen===c.gen?(h=!0,R=rt(R,ae(c.from)),jr()):(k=c?.phase==="pending",wt(k),h=!k,L=c?.gen??0,R=ae(c?.from)),u(),k&&I!==null&&F({__frame_hot_ready:!0,gen:L},i),N!==void 0&&(mt(N),N=void 0),be()},onNoInit(){b=!0,wt(!1),h=!0,be()},onShell(r){return r?.__frame_revealed===!0?(Mr(),!1):ar(r)?(Ir(r),!0):lr(r)?(xr(r),!0):cr(r)?(Fr(r),!0):!1},attachExtras(r){T=r,gt(),r.assess&&u()},inSlot:()=>ne(p),hydration(r,i){Se??={expect:r,maxMs:i}},hydrated(){yt()},carried(){return h?w:{}},presented:()=>B}}var qr="frame_ldx_runtime",hr="frame_ldx_build",Br="script#an-form",pr=256;function ot(t,e,n){for(const o of t)n(o)&&t.delete(o);t.size>=pr&&!t.has(e)&&t.delete(t.values().next().value),t.add(e)}function Oe(t,e,n){try{const o=t[e];if(typeof o!="function")return;t[e]=function(...l){const a=o.apply(this,l);try{n(this)}catch{}return a}}catch{}}var Le;function mr(){if(Le)return Le;const t={media:new Set,contexts:new Set,onStart:null,onPause:null};Le=t;const e=window.HTMLMediaElement?.prototype;e&&(Oe(e,"play",l=>{ot(t.media,l,a=>a.paused),t.onStart?.(l)}),Oe(e,"pause",l=>t.onPause?.(l)));const n=window.AudioContext,o=window.AudioNode?.prototype;return n&&o&&Oe(o,"connect",l=>{const a=l.context;a instanceof n&&(ot(t.contexts,a,f=>f.state==="closed"),t.onStart?.(a))}),t}function _r(){return{post(t,e){parent.postMessage(t,e)},on(t){const e=n=>{n.source===parent&&t(n.data,n.origin,n.isTrusted)};return addEventListener("message",e),()=>removeEventListener("message",e)}}}function yr(){return{post:()=>{},on:()=>()=>{}}}var Pe="__frame_scroll",vr=150,gr=310,wr=160,br=3e4;function Er(){let t=0,e=!1,n=!1,o=!1,l=0,a=null;const f=h=>{try{sessionStorage.setItem(Pe,JSON.stringify({y:h}))}catch{}},d=()=>{if(clearTimeout(t),a===null)return;const h=a;a=null,f(h)},_=()=>{if(e){e=!1;return}n=!0,a=scrollY,clearTimeout(t),t=setTimeout(d,vr)};try{addEventListener("scroll",_,{passive:!0}),addEventListener("pagehide",d)}catch{}const m=()=>{let h;try{h=sessionStorage.getItem(Pe)}catch{return null}if(h===null)return null;let k;try{k=JSON.parse(h)}catch{k=null}const b=k?.y;if(!(typeof b=="number"&&Number.isFinite(b)&&b>=0)){try{sessionStorage.removeItem(Pe)}catch{}return null}return b};let y=!1;const A=h=>{try{const k=scrollY;scrollTo({top:h,left:0,behavior:"instant"}),l=h,o=!0,clearTimeout(t),a=null,f(h);const b=scrollY;b!==k&&(e=!0),b!==h&&!y&&(y=!0,addEventListener("load",()=>{try{if(scrollY===b){const j=m();A(j!==null?j:l)}}catch{}},{once:!0}))}catch{}},p=()=>{try{return!!location.hash}catch{return!0}};let v=!1;const w=()=>{try{if(v||innerWidth>gr||innerHeight>wr)return;v=!0;const h=Date.now(),k=()=>{try{removeEventListener("resize",k)}catch{}if(Date.now()-h>br||n||p())return;const b=m();A(b!==null?b:l)};addEventListener("resize",k)}catch{}};let R=!1,L=!1;return{restore(){if(R||(R=!0,p()))return;const h=m();h!==null&&(A(h),w())},promoted(){if(L||(L=!0,p()))return;const h=m();h!==null?(A(h),w()):o&&A(l)}}}function Sr(t,e,n,o){let l=null;try{l=window.trustedTypes?.createPolicy("frame-runtime",{createScriptURL:_=>_})??null}catch{}const a=window.Worker,f=a?.prototype,d=Object.freeze({Worker:a,workerOn:f?.addEventListener,workerPost:f?.postMessage,workerTerminate:f?.terminate,fetch:window.fetch.bind(window),preventDefault:Event.prototype.preventDefault,policy:l,origins:e});n(t).then(_=>_?.bootTopLevel?_.bootTopLevel(d,o):o.settle()).catch(()=>o.settle())}var Ur="modulepreload",zr=function(t){return"/"+t},Kr={},Ar=function(e,n,o){let l=Promise.resolve();function a(f){const d=new Event("vite:preloadError",{cancelable:!0});if(d.payload=f,window.dispatchEvent(d),!d.defaultPrevented)throw f}return l.then(f=>{for(const d of f||[])d.status==="rejected"&&a(d.reason);return e().catch(a)})},kr=window===top,at=Object.getOwnPropertyDescriptor(window,"claude"),he=ur(kr,window.__FRAME_PREAMBLE?.topLevel,at?.writable===!1),Me=typeof he=="object"&&he[0],O=Me?yr():_r();(function(){const t=Object.defineProperty,e=globalThis,n=["RTCPeerConnection","webkitRTCPeerConnection","RTCDataChannel","RTCIceCandidate","RTCSessionDescription","RTCRtpSender","RTCRtpReceiver"];let o=0;for(let l=0;l<n.length;l++){const a=n[l];try{t(e,a,{value:void 0,writable:!1,configurable:!1})}catch{try{delete e[a]}catch{}try{t(e,a,{value:void 0,writable:!1,configurable:!0})}catch{}}typeof e[a]=="function"&&o++}if(o&&he==="framed")try{O.post({__frame_rtc_lockdown_failed:o},"*")}catch{}})();var Tr=1e4,Rr=2e3,Ne=2e3,lt=Object.freeze([...window.__FRAME_PREAMBLE?.origins??["https://claude.ai","https://preview.claude.ai"]]);function st(t){for(const e of lt)if(e.endsWith(":*"))try{const n=new URL(t);if(`${n.protocol}//${n.hostname}:*`===e)return!0}catch{}else if(t===e)return!0;return!1}var pe=Object.freeze({...window.__FRAME_PREAMBLE?.capabilities}),Ce=window.__FRAME_PREAMBLE?.transforms,je=window.__FRAME_PREAMBLE?.comments,Ie=window.__FRAME_PREAMBLE?.translate,me=window.__FRAME_PREAMBLE?.ldx;function J(t){return Ar(()=>import("/_runtime/"+t),void 0)}function it(t,e){return{contract:t.contract,changes:new Set(t.changes??[]),flags:new Set(t.flags??[]),capabilities:t.capabilities??{},capBudgets:t.capBudgets??{},transforms:new Map,shellOrigin:e,mount:De,hooks:ye,pipe:()=>({wrap:(n,o)=>(...l)=>{try{return o(...l)}catch(a){return Promise.reject(a)}}})}}var _e=null,q=null;function ct(t,e,n){try{Object.defineProperty(t,e,{value:n,writable:!1,configurable:!1,enumerable:!0})}catch{try{Object.defineProperty(t,e,{value:n,writable:!1,configurable:!0,enumerable:!0})}catch{}}}var xe=!1,ye={editBefore:null,edit:null};function Or(t,e,n=!1){const o=[];let l;if(n)try{ye.editBefore?.(t)}catch{}for(const a of t.elements){const f=document.querySelector(`[data-id="${a.target}"]`);if(!f){l=a.target;break}if([...Object.keys(a.attrsSet??{}),...a.attrsRemoved??[]].some(d=>!Tt(d)||Rt(f,d))){l=a.target;break}if(a.text!==void 0&&(!Mt(f)||It(f))){l=a.target;break}for(const[d,_]of Object.entries(a.attrsSet??{}))if(!ft(f,d)){try{f.setAttribute(d,_)}catch{}ut(f,d,_)}for(const d of a.attrsRemoved??[])ft(f,d)||(f.removeAttribute(d),ut(f,d,null));typeof a.text=="string"&&Ct(f,a.text),o.push(a.target)}if(n)try{ye.edit?.(t.seq,o,l)}catch{}if(l!==void 0){O.post({__frame_patch_miss:{seq:t.seq}},e);return}try{document.dispatchEvent(new CustomEvent("claude:edit",{detail:{seq:t.seq,targets:o}}))}catch{}}function ut(t,e,n){if(!(t instanceof HTMLInputElement))return;const o=e.toLowerCase();o==="checked"?t.checked=n!==null:o==="value"&&t.type!=="file"&&(t.value=n??"")}function ft(t,e){const n=e.toLowerCase(),o=t;return n==="data-id"||(n==="value"||n==="checked")&&(o.__artifactSecret===!0||/^(password|hidden|file)$/.test(o.type??"")||/(^|\s)(cc-|one-time-code|current-password|new-password)/i.test(`${t.getAttribute("autocomplete")??""} ${o.autocomplete??""}`))}function dt(t){const e=document.documentElement;t==="light"||t==="dark"?(e.dataset.theme=t,e.style.colorScheme=t,xe=!0):xe&&(delete e.dataset.theme,e.style.colorScheme="",xe=!1)}var ve=new Map;function Lr(){let t;const e={u:new Promise(n=>{t=n}),r:n=>{e.done=!0,t(n)},done:!1,nulled:!1};return e}function Fe(){for(const t of ve.values())t.done||(t.nulled=!0,t.r(null))}var Pr=Object.freeze(Object.assign(Object.create(null),{call:Function.prototype.call,apply:Function.prototype.apply,bind:Function.prototype.bind})),De=(t,e)=>{const n=ve.get(t);if(!n||n.done){n?.nulled&&q&&O.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:t}},q);return}const o=typeof e=="function"?Object.setPrototypeOf(e,Pr):Object.assign(Object.create(null),e);typeof o.then=="function"&&delete o.then,n.r(Object.freeze(o))};function ht(){const t=at?.value??{};ct(window,"claude",t);for(const e of Object.keys(pe)){if(t[e]!==void 0){ct(t,e,t[e]);continue}ve.set(e,Lr())}if(t.use===void 0){const e=n=>{if(typeof n!="string"||!Object.hasOwn(pe,n))return Promise.resolve(null);const o=ve.get(n);return o?o.u:Promise.resolve(t[n]??null)};try{Object.defineProperty(t,"use",{value:e,writable:!0,configurable:!0,enumerable:!1})}catch{}}return t}if(he==="framed"){const t=Ce&&V.test(Ce)?J(Ce).catch(()=>{}):Promise.resolve(void 0),e=s=>{if(s.type==="auxclick"&&s.button!==1)return;const g=s.target,E=g&&g.closest?g.closest("a[href],area[href]"):null;if(!E)return;const x=E.getAttribute("href");if(!x)return;let N;try{N=new URL(x,document.baseURI)}catch{return}if((N.protocol==="http:"||N.protocol==="https:")&&N.origin!==location.origin){s.preventDefault();const T=(E.getAttribute("target")??"").toLowerCase(),P=s.type==="auxclick"||s.metaKey||s.ctrlKey||s.shiftKey||s.altKey||!["","_self","_top","_parent"].includes(T);O.post({__frame_nav:!0,url:N.href,newTab:P},"*")}};addEventListener("click",e,!0),addEventListener("auxclick",e,!0);const n={},o=s=>{s.isTrusted&&(n.pointer=!0)},l=s=>{s.isTrusted&&(n.click=!0)};addEventListener("pointermove",o,{capture:!0,passive:!0}),addEventListener("click",l,{capture:!0,passive:!0});const a={cb:null};addEventListener("keydown",s=>a.cb?.(s),!0);const f=mr();t.then(s=>s?.installEscapeForward?.(a,g=>{q&&O.post(g,q)})),t.then(s=>{try{s?.installFocusKeep?.()}catch{}}),t.then(s=>{s?.wireNav&&(s.wireNav(),removeEventListener("click",e,!0),removeEventListener("auxclick",e,!0),removeEventListener("pointermove",o,!0),removeEventListener("click",l,!0),s.wireEngagement?.(n))});let d=null;try{d=Er()}catch{}const _=document.readyState==="loading"?new Promise(s=>document.addEventListener("DOMContentLoaded",()=>s(),{once:!0})):Promise.resolve();let m=null,y=null;try{y=Vt(window.name),m=tt(null,y)}catch{}const A=ht();let p=null;try{p=dr(A,m,{post:(s,g)=>O.post(s,g),dcl:_},y)}catch{}t.then(s=>{try{p&&s?.installHotExtras?.(p)}catch{}});let v=null;const w=()=>Array.isArray(v?.flags)&&v.flags.includes("frame_ldx_runtime")&&!!me&&V.test(me)&&document.querySelector("script#an-form")!==null;try{p?.hydration(w,Jt)}catch{}let R=null,L=0;const h=O.on((s,g)=>{st(g)&&Ht(s)&&(v=s.__frame_init,q=g,h(),clearTimeout(L),R?.())});O.post({__frame_connect:!0},"*");try{p?.afterConnect()}catch{}const k=setTimeout,b=clearTimeout;let j=()=>NaN;try{j=performance.now.bind(performance)}catch{}let le=0;const se=()=>{try{O.post({__frame_alive:!0},"*")}catch{}le=k(se,Rr)},ie=()=>b(le);se(),addEventListener("load",ie,{once:!0});const I=new Promise(s=>{R=s,L=setTimeout(()=>{h(),s()},Tr)}),Z=new WeakSet;addEventListener("error",s=>{s.target&&Z.add(s.target)},!0);const ge=()=>{let s=[];try{s=[...document.querySelectorAll("link[rel~=stylesheet]:not([rel~=alternate])")].filter(E=>!E.sheet&&!E.disabled&&!Z.has(E)&&E.getAttribute("href")&&URL.canParse(E.href)&&(!E.media||matchMedia(E.media).matches))}catch{}let g=s.length;return g===0?Promise.resolve():new Promise(E=>{try{const x=Ne-j(),N=k(E,x>0?x<Ne?x:Ne:0),T=()=>{--g===0&&(b(N),E())};for(const P of s)P.addEventListener("load",T,{once:!0}),P.addEventListener("error",T,{once:!0})}catch{E()}})};_.then(()=>{try{d?.restore()}catch{}});const ce={cb:null};O.on((s,g)=>{if(st(g)&&qt(s)){try{d?.promoted()}catch{}ce.cb?.()}}),I.then(async()=>{if(!v||!q){Fe();try{p?.onNoInit()}catch{}return}dt(v.theme),v.hostVisible===!1&&t.then(u=>u?.applyHostVisible?.(!1,f));try{p?.onInit(v.hot,q)}catch{}const s=q;let g=!1,E=!1;O.on((u,ee,K)=>{if(ee!==s)return;try{if(p?.onShell(u))return}catch{}if(Ut(u)&&dt(u.__frame_theme.theme),Bt(u)){const U=u.__frame_host_visible.visible;t.then(we=>we?.applyHostVisible?.(U,f))}Dt(u)&&Or(u.__frame_patch,s,K);const B=u?.__fc_mode;B&&typeof B=="object"&&!g&&je&&V.test(je)&&(g=!0,J(je).then(U=>U.install?.(s,B.on===!0)).catch(()=>{}));const te=u?.__ft_cmd;te&&typeof te=="object"&&!E&&Ie&&V.test(Ie)&&(E=!0,J(Ie).then(U=>U.install?.(s,te)).catch(()=>{}))});const x=Object.keys(v.capabilities??{}).filter(u=>Object.hasOwn(pe,u)).map(u=>[u,pe[u]]).filter(u=>typeof u[1]=="string"&&V.test(u[1])),N=await Promise.allSettled(x.map(([,u])=>J(u))),T=await t,P=q;if(T?.buildBoot||O.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:"_transforms"}},P),T?.buildBoot)try{_e=T.buildBoot(v,T.TRANSFORMS??{},{shellOrigin:P,mount:De,hooks:ye},u=>O.post({__frame_cap_telemetry:u},P))}catch{O.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:"_transforms"}},P),_e=it(v,P)}else _e=it(v,P);const Q=u=>O.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:u}},P),ue=_e;N.forEach((u,ee)=>{const K=x[ee][0];if(u.status!=="fulfilled"){Q(K);return}try{u.value?.install?.(ue)}catch{Q(K)}}),Fe(),await _,await ge(),ie(),O.post({__frame_ready:!0},q),t.then(u=>u?.installSizeReporter?.(P,ce));let F=!1;try{F=w()}catch{}me&&F?J(me).then(u=>u?.boot?.({shellOrigin:s,build:ue.flags.has(hr),hot:p?.hot??null,carried:p?.carried(),presented:()=>p?.presented()??!0})).catch(()=>!1).then(u=>{p?.hydrated(),u!==!0&&Q("_ldx")}):p?.hydrated()})}else Me&&(ht(),Sr(Me,lt,J,{settle:Fe,mount:De}))})();</script><!-- /frame-runtime --><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>MOON Actuator Schematic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link rel="stylesheet" href="./css2">
+
+<style>
+  :root{
+    --ground:#EEF1F4;
+    --surface:#FFFFFF;
+    --surface-2:#F6F8FA;
+    --ink:#131A21;
+    --ink-2:#465360;
+    --ink-3:#6F7E8A;
+    --line:#D3DAE1;
+    --line-strong:#9CA9B4;
+    --pwr:#BE3626;
+    --logic:#0A6F79;
+    --sig:#584CC0;
+    --warn:#9C6109;
+    --warn-bg:#FBF2E0;
+    --warn-line:#E0C489;
+
+    --f-disp:"Saira Condensed","Arial Narrow",Helvetica,sans-serif;
+    --f-body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,sans-serif;
+    --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+
+    --maxw:1080px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#0E141A;
+      --surface:#161E26;
+      --surface-2:#1B242D;
+      --ink:#E6ECF2;
+      --ink-2:#A4B1BD;
+      --ink-3:#7B8995;
+      --line:#2A3540;
+      --line-strong:#4A5865;
+      --pwr:#FF7F6A;
+      --logic:#48CBD5;
+      --sig:#A29AF7;
+      --warn:#F0AC45;
+      --warn-bg:#261E12;
+      --warn-line:#5C4525;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#0E141A;
+    --surface:#161E26;
+    --surface-2:#1B242D;
+    --ink:#E6ECF2;
+    --ink-2:#A4B1BD;
+    --ink-3:#7B8995;
+    --line:#2A3540;
+    --line-strong:#4A5865;
+    --pwr:#FF7F6A;
+    --logic:#48CBD5;
+    --sig:#A29AF7;
+    --warn:#F0AC45;
+    --warn-bg:#261E12;
+    --warn-line:#5C4525;
+  }
+
+  *{box-sizing:border-box}
+
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--f-body);
+    font-size:15px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding-inline:20px;
+    padding-block:0 72px;
+  }
+
+  /* ---------- title block ---------- */
+  .titleblock{
+    border:1px solid var(--line-strong);
+    background:var(--surface);
+    margin-block:28px 34px;
+  }
+  .tb-main{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-end;
+    gap:14px 28px;
+    padding:22px 24px 18px;
+    border-bottom:1px solid var(--line);
+  }
+  .tb-main h1{
+    font-family:var(--f-disp);
+    font-weight:700;
+    font-size:clamp(30px,6vw,46px);
+    line-height:.98;
+    letter-spacing:.01em;
+    margin:0;
+    text-wrap:balance;
+  }
+  .tb-sub{
+    font-family:var(--f-mono);
+    font-size:12px;
+    color:var(--ink-2);
+    line-height:1.45;
+    max-width:34ch;
+  }
+  .tb-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(122px,1fr));
+  }
+  .tb-cell{
+    padding:11px 16px 13px;
+    border-right:1px solid var(--line);
+  }
+  .tb-cell:last-child{border-right:0}
+  .tb-k{
+    font-family:var(--f-disp);
+    font-weight:600;
+    font-size:10.5px;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+    display:block;
+    margin-bottom:2px;
+  }
+  .tb-v{
+    font-family:var(--f-mono);
+    font-size:14px;
+    font-weight:500;
+    font-variant-numeric:tabular-nums;
+  }
+  .tb-v.hot{color:var(--pwr)}
+
+  /* ---------- hazards ---------- */
+  .hazards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:16px;
+    margin-bottom:40px;
+  }
+  .hz{
+    background:var(--warn-bg);
+    border:1px solid var(--warn-line);
+    border-left:4px solid var(--warn);
+    padding:16px 18px 17px;
+  }
+  .hz-tag{
+    font-family:var(--f-disp);
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--warn);
+    display:block;
+    margin-bottom:6px;
+  }
+  .hz h3{
+    font-family:var(--f-body);
+    font-weight:600;
+    font-size:16px;
+    margin:0 0 6px;
+    line-height:1.3;
+  }
+  .hz p{margin:0;font-size:14px;color:var(--ink-2)}
+  .hz code{color:var(--ink)}
+
+  /* ---------- sections ---------- */
+  section{margin-bottom:46px}
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:12px;
+    border-bottom:1px solid var(--line-strong);
+    padding-bottom:7px;
+    margin-bottom:20px;
+  }
+  .sec-num{
+    font-family:var(--f-mono);
+    font-size:12px;
+    font-weight:600;
+    color:var(--ink-3);
+  }
+  .sec-head h2{
+    font-family:var(--f-disp);
+    font-weight:700;
+    font-size:24px;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    margin:0;
+  }
+  p{max-width:68ch}
+  .lede{color:var(--ink-2);margin-top:0}
+
+  /* ---------- figures ---------- */
+  figure{
+    margin:0 0 8px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:18px 16px 4px;
+  }
+  .svg-scroll{overflow-x:auto}
+  figure svg{display:block;max-width:100%;height:auto;min-width:640px}
+  figcaption{
+    font-size:13.5px;
+    color:var(--ink-2);
+    padding:13px 4px 14px;
+    border-top:1px solid var(--line);
+    margin-top:14px;
+    max-width:78ch;
+  }
+  figcaption b{color:var(--ink);font-weight:600}
+
+  /* svg theming */
+  .blk{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.4}
+  .blk-dash{fill:none;stroke:var(--line-strong);stroke-width:1.2;stroke-dasharray:5 4}
+  .t-title{fill:var(--ink);font-family:var(--f-disp);font-weight:700;font-size:17px;letter-spacing:.04em}
+  .t-sub{fill:var(--ink-3);font-family:var(--f-disp);font-weight:600;font-size:9.5px;letter-spacing:.15em}
+  .t-pin{fill:var(--ink-2);font-family:var(--f-mono);font-size:11px;font-weight:500}
+  .t-lbl{fill:var(--ink-2);font-family:var(--f-mono);font-size:10.5px}
+  .t-note{fill:var(--ink-3);font-family:var(--f-body);font-size:11px;font-style:italic}
+  .t-warn{fill:var(--warn);font-family:var(--f-mono);font-size:10.5px;font-weight:600}
+  .t-pwr{fill:var(--pwr);font-family:var(--f-mono);font-size:10.5px;font-weight:500}
+  .t-logic{fill:var(--logic);font-family:var(--f-mono);font-size:10.5px;font-weight:500}
+  .t-sig{fill:var(--sig);font-family:var(--f-mono);font-size:10.5px;font-weight:500}
+
+  .w-pwr{stroke:var(--pwr);stroke-width:2.4;fill:none}
+  .w-logic{stroke:var(--logic);stroke-width:1.8;fill:none}
+  .w-sig{stroke:var(--sig);stroke-width:1.6;fill:none}
+  .w-gnd{stroke:var(--ink-2);stroke-width:3.4;fill:none}
+  .w-gnd-thin{stroke:var(--ink-2);stroke-width:1.5;fill:none}
+  .w-bad{stroke:var(--ink-3);stroke-width:2.2;fill:none;stroke-dasharray:4 3}
+  .sym{stroke:var(--ink);stroke-width:1.6;fill:none}
+  .node-pwr{fill:var(--pwr)}
+  .node-gnd{fill:var(--ink-2)}
+  .a-pwr polygon{fill:var(--pwr)}
+  .a-logic polygon{fill:var(--logic)}
+  .a-sig polygon{fill:var(--sig)}
+
+  /* ---------- legend ---------- */
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 22px;
+    padding:12px 2px 0;
+    margin-bottom:22px;
+  }
+  .lg{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:12px;color:var(--ink-2)}
+  .lg i{display:block;width:26px;height:0;border-top-style:solid;flex:none}
+  .lg-pwr i{border-top-width:3px;border-top-color:var(--pwr)}
+  .lg-logic i{border-top-width:2px;border-top-color:var(--logic)}
+  .lg-sig i{border-top-width:2px;border-top-color:var(--sig)}
+  .lg-gnd i{border-top-width:4px;border-top-color:var(--ink-2)}
+
+  /* ---------- tables ---------- */
+  .tbl-scroll{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+  caption{
+    text-align:left;
+    font-family:var(--f-disp);
+    font-weight:600;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+    padding:12px 16px 10px;
+    border-bottom:1px solid var(--line);
+  }
+  th{
+    text-align:left;
+    font-family:var(--f-disp);
+    font-weight:600;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-3);
+    padding:9px 16px;
+    border-bottom:1px solid var(--line-strong);
+    white-space:nowrap;
+  }
+  td{
+    padding:9px 16px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+    color:var(--ink-2);
+  }
+  tbody tr:last-child td{border-bottom:0}
+  td.pin,td.val{
+    font-family:var(--f-mono);
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink);
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+  }
+  td.rating{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.rating b{color:var(--pwr)}
+  tr.res td{color:var(--ink-3);font-style:italic}
+  .rail{
+    display:inline-block;
+    font-family:var(--f-mono);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.04em;
+    padding:1px 7px 2px;
+    border:1px solid currentColor;
+    white-space:nowrap;
+  }
+  .r-pwr{color:var(--pwr)}
+  .r-logic{color:var(--logic)}
+  .r-sig{color:var(--sig)}
+  .r-gnd{color:var(--ink-3)}
+
+  /* ---------- build order ---------- */
+  ol.build{
+    counter-reset:step;
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:grid;
+    gap:2px;
+  }
+  ol.build li{
+    counter-increment:step;
+    display:grid;
+    grid-template-columns:40px 1fr;
+    gap:14px;
+    align-items:start;
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:13px 16px;
+  }
+  ol.build li::before{
+    content:counter(step,decimal-leading-zero);
+    font-family:var(--f-mono);
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink-3);
+    padding-top:1px;
+  }
+  ol.build b{font-weight:600;color:var(--ink)}
+  ol.build span{color:var(--ink-2);font-size:14px}
+
+  code{
+    font-family:var(--f-mono);
+    font-size:.9em;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    padding:.5px 4px;
+    white-space:nowrap;
+  }
+
+  .unbuilt{
+    font-family:var(--f-mono);
+    font-size:12.5px;
+    color:var(--ink-3);
+    border-top:1px solid var(--line);
+    padding-top:16px;
+    margin-top:8px;
+    max-width:72ch;
+  }
+
+  @media (max-width:560px){
+    .tb-cell{border-right:0;border-bottom:1px solid var(--line)}
+    .tb-grid{grid-template-columns:1fr 1fr}
+    .tb-cell:nth-child(odd){border-right:1px solid var(--line)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+
+<div class="wrap">
+
+  <div class="titleblock">
+    <div class="tb-main">
+      <h1>MOON&nbsp;/ Yaw Actuator</h1>
+      <p class="tb-sub">Bench wiring for an HTS TVRO linear actuator,<br>closed around its internal reed switch.</p>
+    </div>
+    <div class="tb-grid">
+      <div class="tb-cell"><span class="tb-k">Motor rail</span><span class="tb-v hot">25 V</span></div>
+      <div class="tb-cell"><span class="tb-k">Bridge</span><span class="tb-v">L298N</span></div>
+      <div class="tb-cell"><span class="tb-k">Controller</span><span class="tb-v">Uno / 328P</span></div>
+      <div class="tb-cell"><span class="tb-k">Feedback</span><span class="tb-v">reed, D2</span></div>
+      <div class="tb-cell"><span class="tb-k">Axis</span><span class="tb-v">yaw</span></div>
+      <div class="tb-cell"><span class="tb-k">Status</span><span class="tb-v">not built</span></div>
+    </div>
+  </div>
+
+  <div class="hazards">
+    <div class="hz">
+      <span class="hz-tag">Before power — 1 of 2</span>
+      <h3>Remove the <code>5V-EN</code> jumper</h3>
+      <p>It enables an onboard 7805 fed from the full motor rail. At 25 V that is 20 V dropped in a TO‑220 with almost no copper under it, and it will cook. With the jumper off, the <code>5V</code> pin becomes an <em>input</em> the Arduino must feed.</p>
+    </div>
+    <div class="hz">
+      <span class="hz-tag">Before power — 2 of 2</span>
+      <h3>Nothing 25 V rated on a 25 V rail</h3>
+      <p>Motor-side capacitors are <b>50 V</b> parts. A 25 V supply sits at 26–27 V unloaded, and reversing the motor runs the bridge backwards as a boost converter that lifts the rail higher still.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">FIG&nbsp;1</span><h2>System</h2></div>
+    <p class="lede">What connects to what, and which rail each wire belongs to. Grounds are drawn in Fig.&nbsp;2, where the topology actually matters.</p>
+
+    <div class="legend">
+      <span class="lg lg-pwr"><i></i>25 V motor rail</span>
+      <span class="lg lg-logic"><i></i>5 V logic</span>
+      <span class="lg lg-sig"><i></i>signal</span>
+      <span class="lg lg-gnd"><i></i>0 V return</span>
+    </div>
+
+    <figure>
+      <div class="svg-scroll">
+      <svg viewBox="0 0 1040 700" role="img" aria-label="Block schematic: a 25 volt supply feeds an L298N bridge whose outputs drive the linear actuator; the actuator&#39;s internal reed switch returns to Arduino pin D2; the Arduino drives ENA, IN1 and IN2 and supplies 5 volts to the bridge&#39;s logic; three buttons and a buzzer sit on the Arduino&#39;s left, and the MPU6050 shares the I2C bus on A4 and A5.">
+        <defs>
+          <marker id="ar-pwr" class="a-pwr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0,1 10,5 0,9"></polygon></marker>
+          <marker id="ar-logic" class="a-logic" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0,1 10,5 0,9"></polygon></marker>
+          <marker id="ar-sig" class="a-sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0,1 10,5 0,9"></polygon></marker>
+        </defs>
+
+        <!-- ===== SUPPLY ===== -->
+        <rect class="blk" x="40" y="80" width="160" height="120"></rect>
+        <text class="t-title" x="120" y="122" text-anchor="middle">25 V</text>
+        <text class="t-sub" x="120" y="140" text-anchor="middle">SUPPLY</text>
+        <text class="t-lbl" x="120" y="166" text-anchor="middle">5 A min</text>
+        <text class="t-pwr" x="205" y="106" text-anchor="start">+</text>
+        <text class="t-lbl" x="205" y="196" text-anchor="start">−</text>
+
+        <!-- ===== L298N ===== -->
+        <rect class="blk" x="340" y="60" width="250" height="200"></rect>
+        <text class="t-title" x="465" y="106" text-anchor="middle">L298N</text>
+        <text class="t-sub" x="465" y="124" text-anchor="middle">DUAL H-BRIDGE</text>
+        <text class="t-pin" x="350" y="152">12V</text>
+        <text class="t-pin" x="350" y="196">GND</text>
+        <text class="t-pin" x="350" y="240">5V</text>
+        <text class="t-pin" x="580" y="152" text-anchor="end">OUT1</text>
+        <text class="t-pin" x="580" y="196" text-anchor="end">OUT2</text>
+        <text class="t-warn" x="465" y="170" text-anchor="middle">5V-EN JUMPER OFF</text>
+        <text class="t-note" x="465" y="188" text-anchor="middle">OUT3 / OUT4 unused</text>
+        <text class="t-pin" x="398" y="252" text-anchor="middle">ENA</text>
+        <text class="t-pin" x="465" y="252" text-anchor="middle">IN1</text>
+        <text class="t-pin" x="532" y="252" text-anchor="middle">IN2</text>
+
+        <!-- ===== ACTUATOR ===== -->
+        <rect class="blk" x="730" y="60" width="270" height="200"></rect>
+        <text class="t-title" x="865" y="98" text-anchor="middle">ACTUATOR</text>
+        <text class="t-sub" x="865" y="116" text-anchor="middle">HTS TVRO LINEAR</text>
+        <circle class="sym" cx="790" cy="152" r="20"></circle>
+        <text class="t-pin" x="790" y="157" text-anchor="middle">M</text>
+        <rect class="blk-dash" x="828" y="130" width="152" height="82"></rect>
+        <text class="t-lbl" x="904" y="150" text-anchor="middle">reed switch</text>
+        <text class="t-lbl" x="904" y="166" text-anchor="middle">+ cam limits</text>
+        <text class="t-note" x="904" y="188" text-anchor="middle">internal — cams cut</text>
+        <text class="t-note" x="904" y="203" text-anchor="middle">current themselves</text>
+        <text class="t-pin" x="740" y="240">reed</text>
+
+        <!-- ===== ARDUINO ===== -->
+        <rect class="blk" x="340" y="400" width="250" height="250"></rect>
+        <text class="t-title" x="465" y="510" text-anchor="middle">ARDUINO UNO</text>
+        <text class="t-sub" x="465" y="528" text-anchor="middle">ATMEGA328P</text>
+        <text class="t-pin" x="398" y="418" text-anchor="middle">D9</text>
+        <text class="t-pin" x="465" y="418" text-anchor="middle">D6</text>
+        <text class="t-pin" x="532" y="418" text-anchor="middle">D5</text>
+        <text class="t-pin" x="578" y="446" text-anchor="end">5V</text>
+        <text class="t-pin" x="578" y="478" text-anchor="end">D2</text>
+        <text class="t-pin" x="578" y="556" text-anchor="end">A4</text>
+        <text class="t-pin" x="578" y="580" text-anchor="end">A5</text>
+        <text class="t-pin" x="352" y="446">A0</text>
+        <text class="t-pin" x="352" y="478">A1</text>
+        <text class="t-pin" x="352" y="510">A2</text>
+        <text class="t-pin" x="352" y="580">D11</text>
+        <text class="t-note" x="465" y="628" text-anchor="middle">USB — console + logic power</text>
+
+        <!-- ===== PANEL ===== -->
+        <rect class="blk" x="40" y="416" width="180" height="192"></rect>
+        <text class="t-title" x="130" y="452" text-anchor="middle">PANEL</text>
+        <text class="t-lbl" x="130" y="478" text-anchor="middle">extend</text>
+        <text class="t-lbl" x="130" y="500" text-anchor="middle">retract</text>
+        <text class="t-lbl" x="130" y="522" text-anchor="middle">stop / home</text>
+        <text class="t-lbl" x="130" y="562" text-anchor="middle">buzzer + NPN</text>
+        <text class="t-note" x="130" y="590" text-anchor="middle">buttons to GND</text>
+
+        <!-- ===== I2C ===== -->
+        <rect class="blk" x="730" y="416" width="270" height="192"></rect>
+        <text class="t-title" x="865" y="452" text-anchor="middle">I²C BUS</text>
+        <text class="t-lbl" x="865" y="480" text-anchor="middle">MPU6050 — 0x68</text>
+        <text class="t-lbl" x="865" y="502" text-anchor="middle">LCD backpack — 0x27</text>
+        <text class="t-note" x="865" y="534" text-anchor="middle">addresses do not collide;</text>
+        <text class="t-note" x="865" y="549" text-anchor="middle">both share one pair of wires</text>
+        <text class="t-note" x="865" y="580" text-anchor="middle">no magnetometer — cannot</text>
+        <text class="t-note" x="865" y="595" text-anchor="middle">measure yaw</text>
+
+        <!-- ===== WIRES: power ===== -->
+        <path class="w-pwr" d="M200 100 H340" marker-end="url(#ar-pwr)"></path>
+        <text class="t-pwr" x="270" y="92" text-anchor="middle">25 V</text>
+        <path class="w-gnd" d="M200 196 H340"></path>
+        <text class="t-lbl" x="270" y="216" text-anchor="middle">motor return</text>
+        <circle class="node-gnd" cx="200" cy="196" r="4.5"></circle>
+        <text class="t-note" x="196" y="240" text-anchor="end">★ star point</text>
+        <text class="t-note" x="196" y="255" text-anchor="end">— see Fig. 2</text>
+
+        <!-- bridge to motor -->
+        <path class="w-pwr" d="M590 140 H730" marker-end="url(#ar-pwr)"></path>
+        <path class="w-pwr" d="M590 196 H730"></path>
+        <text class="t-pwr" x="660" y="132" text-anchor="middle">coil +</text>
+        <text class="t-pwr" x="660" y="216" text-anchor="middle">coil −</text>
+
+        <!-- ===== WIRES: control up to bridge ===== -->
+        <path class="w-sig" d="M398 400 V262" marker-end="url(#ar-sig)"></path>
+        <path class="w-sig" d="M465 400 V262" marker-end="url(#ar-sig)"></path>
+        <path class="w-sig" d="M532 400 V262" marker-end="url(#ar-sig)"></path>
+        <text class="t-sig" x="392" y="352" text-anchor="end">PWM</text>
+        <text class="t-sig" x="459" y="330" text-anchor="end">dir</text>
+        <text class="t-sig" x="526" y="376" text-anchor="end">dir</text>
+
+        <!-- 5V logic feed: Arduino 5V -> around right -> L298N 5V -->
+        <path class="w-logic" d="M590 440 H660 V300 H310 V240 H340" marker-end="url(#ar-logic)"></path>
+        <text class="t-logic" x="316" y="292">5 V logic feed</text>
+
+        <!-- reed back to D2 -->
+        <path class="w-sig" d="M730 240 H700 V478 H590" marker-end="url(#ar-sig)"></path>
+        <text class="t-sig" x="712" y="360" text-anchor="start">reed</text>
+        <text class="t-note" x="700" y="500" text-anchor="middle">INT0</text>
+
+        <!-- panel to arduino -->
+        <path class="w-sig" d="M220 442 H340" marker-end="url(#ar-sig)"></path>
+        <path class="w-sig" d="M220 474 H340" marker-end="url(#ar-sig)"></path>
+        <path class="w-sig" d="M220 506 H340" marker-end="url(#ar-sig)"></path>
+        <path class="w-sig" d="M220 576 H340" marker-start="url(#ar-sig)"></path>
+
+        <!-- i2c -->
+        <path class="w-sig" d="M730 552 H590"></path>
+        <path class="w-sig" d="M730 576 H590"></path>
+        <text class="t-sig" x="660" y="544" text-anchor="middle">SDA</text>
+        <text class="t-sig" x="660" y="596" text-anchor="middle">SCL</text>
+
+        <!-- 5V to peripherals -->
+        <path class="w-logic" d="M620 440 V690 H130 V608"></path>
+        <path class="w-logic" d="M620 690 H865 V608"></path>
+        <circle class="node-gnd" cx="620" cy="690" r="4"></circle>
+        <text class="t-logic" x="400" y="684" text-anchor="middle">5 V to panel + sensors</text>
+      </svg>
+      </div>
+      <figcaption><b>One bridge, one motor, one sensor.</b> OUT3/OUT4 stay empty — the actuator is a brushed DC motor, not a stepper. The reed switch and the cam limit switches both live <em>inside</em> the actuator; only the reed comes out on a wire, which is why the end of travel is inferred from pulses stopping rather than read directly.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">FIG&nbsp;2</span><h2>25 V rail &amp; star ground</h2></div>
+    <p class="lede">The part worth drawing properly. Both grounds return to the supply terminal <em>separately</em> — the L298N's GND carries amps switched at the PWM frequency, and any of that flowing along the Arduino's ground wire lands as a voltage on top of the reed input.</p>
+
+    <figure>
+      <div class="svg-scroll">
+      <svg viewBox="0 0 1000 470" role="img" aria-label="Power chain detail: the 25 volt supply positive feeds the L298N 12V terminal with a 1000 microfarad 50 volt electrolytic and a 100 nanofarad 50 volt ceramic in parallel across the terminals; the supply negative is a star point from which one thick wire goes to the L298N ground and a separate thin wire goes to the Arduino ground. An inset shows the wrong version, where the Arduino ground is daisy-chained off the L298N ground terminal.">
+        <defs>
+          <marker id="ar2-pwr" class="a-pwr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0,1 10,5 0,9"></polygon></marker>
+        </defs>
+
+        <!-- supply -->
+        <circle class="sym" cx="90" cy="180" r="38"></circle>
+        <text class="t-pin" x="90" y="176" text-anchor="middle">25 V</text>
+        <text class="t-lbl" x="90" y="194" text-anchor="middle">DC</text>
+        <text class="t-pwr" x="90" y="126" text-anchor="middle">+</text>
+        <text class="t-lbl" x="90" y="246" text-anchor="middle">−</text>
+
+        <!-- positive rail -->
+        <path class="w-pwr" d="M90 142 V80 H700" marker-end="url(#ar2-pwr)"></path>
+        <text class="t-pwr" x="300" y="70" text-anchor="middle">25 V rail</text>
+
+        <!-- ground rail -->
+        <path class="w-gnd" d="M90 218 V330 H700"></path>
+        <circle class="node-gnd" cx="90" cy="330" r="6"></circle>
+        <text class="t-note" x="108" y="358">★ star point — every 0 V</text>
+        <text class="t-note" x="108" y="373">wire returns here</text>
+
+        <!-- C1 electrolytic -->
+        <path class="w-pwr" d="M300 80 V140"></path>
+        <line class="sym" x1="272" y1="140" x2="328" y2="140"></line>
+        <path class="sym" d="M272 160 Q300 176 328 160"></path>
+        <path class="w-gnd-thin" d="M300 160 V330"></path>
+        <text class="t-pwr" x="286" y="130" text-anchor="end">+</text>
+        <text class="t-pin" x="340" y="146">C1</text>
+        <text class="t-lbl" x="340" y="162">1000 µF</text>
+        <text class="t-warn" x="340" y="178">50 V</text>
+
+        <!-- C2 ceramic -->
+        <path class="w-pwr" d="M470 80 V140"></path>
+        <line class="sym" x1="442" y1="140" x2="498" y2="140"></line>
+        <line class="sym" x1="442" y1="160" x2="498" y2="160"></line>
+        <path class="w-gnd-thin" d="M470 160 V330"></path>
+        <text class="t-pin" x="510" y="146">C2</text>
+        <text class="t-lbl" x="510" y="162">100 nF</text>
+        <text class="t-warn" x="510" y="178">50 V</text>
+
+        <!-- L298N terminals -->
+        <rect class="blk" x="700" y="46" width="220" height="320"></rect>
+        <text class="t-title" x="810" y="200" text-anchor="middle">L298N</text>
+        <text class="t-pin" x="712" y="86">12V</text>
+        <text class="t-pin" x="712" y="336">GND</text>
+        <text class="t-pin" x="712" y="252">5V</text>
+        <text class="t-warn" x="810" y="228" text-anchor="middle">5V-EN OFF</text>
+        <text class="t-note" x="810" y="292" text-anchor="middle">logic fed from</text>
+        <text class="t-note" x="810" y="307" text-anchor="middle">the Arduino</text>
+
+        <!-- 5V logic in -->
+        <path class="w-logic" d="M560 248 H700"></path>
+        <text class="t-logic" x="630" y="240" text-anchor="middle">5 V</text>
+        <text class="t-note" x="630" y="266" text-anchor="middle">from USB</text>
+
+        <!-- separate arduino ground -->
+        <path class="w-gnd-thin" d="M90 336 V420 H430"></path>
+        <text class="t-lbl" x="250" y="412" text-anchor="middle">logic 0 V — its own wire, no motor current</text>
+        <rect class="blk" x="430" y="392" width="150" height="56"></rect>
+        <text class="t-pin" x="505" y="426" text-anchor="middle">ARDUINO GND</text>
+
+        <!-- WRONG inset -->
+        <rect class="blk-dash" x="620" y="382" width="330" height="76"></rect>
+        <text class="t-warn" x="636" y="404">✗ NOT LIKE THIS</text>
+        <path class="w-bad" d="M700 432 H790"></path>
+        <path class="w-bad" d="M790 432 H880"></path>
+        <circle class="node-gnd" cx="790" cy="432" r="4"></circle>
+        <text class="t-lbl" x="694" y="436" text-anchor="end">PSU−</text>
+        <text class="t-lbl" x="790" y="424" text-anchor="middle">L298N</text>
+        <text class="t-lbl" x="890" y="436">Uno</text>
+        <text class="t-note" x="636" y="452">daisy chain puts motor return under the reed</text>
+      </svg>
+      </div>
+      <figcaption><b>Two wires leave the supply negative, not one.</b> C1 supplies the breakaway surge and absorbs what the bridge pumps back when the motor reverses; C2 sits beside it because an electrolytic's inductance makes it useless at PWM edge speeds. Both go at the terminal block, not somewhere along the leads.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">FIG&nbsp;3</span><h2>Reed input</h2></div>
+    <p class="lede">The filter from the repo's open issue. The bench run measured 636 bounce edges all under 0.2&nbsp;ms against 176 real pulses never closer than 50&nbsp;ms — a 250× separation with <code>REED_DEBOUNCE_US = 3000</code> sitting near its geometric mean. That was measured with no bridge in circuit, which is the one configuration where a clean result proves nothing.</p>
+
+    <figure>
+      <div class="svg-scroll">
+      <svg viewBox="0 0 760 430" role="img" aria-label="Reed switch input network: a 4.7 kilohm pull-up from the 5 volt rail to pin D2; from D2 a 220 ohm resistor in series down to the reed switch, which returns to ground; and a 220 nanofarad capacitor from D2 to the same ground.">
+        <!-- 5 V rail -->
+        <path class="w-logic" d="M60 56 H700"></path>
+        <text class="t-logic" x="60" y="44">5 V</text>
+
+        <!-- pull-up -->
+        <path class="w-logic" d="M200 56 V96"></path>
+        <rect class="sym" x="186" y="96" width="28" height="56" rx="2"></rect>
+        <path class="w-sig" d="M200 152 V196"></path>
+        <text class="t-pin" x="228" y="120">4.7 kΩ</text>
+        <text class="t-note" x="228" y="138">pull-up</text>
+
+        <!-- D2 node and takeoff -->
+        <circle class="node-gnd" cx="200" cy="196" r="5"></circle>
+        <path class="w-sig" d="M200 196 H470"></path>
+        <text class="t-pin" x="484" y="201">D2</text>
+        <text class="t-note" x="484" y="218">INT0 · falling</text>
+
+        <!-- series resistor -->
+        <path class="w-sig" d="M200 196 V228"></path>
+        <rect class="sym" x="186" y="228" width="28" height="56" rx="2"></rect>
+        <text class="t-pin" x="228" y="252">220 Ω</text>
+        <text class="t-note" x="228" y="270">series</text>
+        <path class="w-sig" d="M200 284 V304"></path>
+
+        <!-- reed switch, drawn open, inside its capsule -->
+        <rect class="blk-dash" x="172" y="294" width="62" height="66" rx="28"></rect>
+        <circle class="node-gnd" cx="200" cy="304" r="3.5"></circle>
+        <line class="sym" x1="200" y1="304" x2="219" y2="344"></line>
+        <circle class="node-gnd" cx="200" cy="344" r="3.5"></circle>
+        <path class="w-sig" d="M200 344 V384"></path>
+        <text class="t-lbl" x="246" y="330">reed</text>
+        <text class="t-note" x="246" y="348">inside the actuator</text>
+
+        <!-- filter capacitor -->
+        <circle class="node-gnd" cx="360" cy="196" r="4"></circle>
+        <path class="w-sig" d="M360 196 V300"></path>
+        <line class="sym" x1="336" y1="300" x2="384" y2="300"></line>
+        <line class="sym" x1="336" y1="318" x2="384" y2="318"></line>
+        <path class="w-gnd-thin" d="M360 318 V384"></path>
+        <text class="t-pin" x="396" y="306">220 nF</text>
+        <text class="t-note" x="396" y="324">C4</text>
+
+        <!-- shared ground -->
+        <path class="w-gnd-thin" d="M200 384 H360"></path>
+        <path class="w-gnd-thin" d="M280 384 V392"></path>
+        <line class="w-gnd-thin" x1="264" y1="392" x2="296" y2="392"></line>
+        <line class="w-gnd-thin" x1="270" y1="400" x2="290" y2="400"></line>
+        <line class="w-gnd-thin" x1="276" y1="408" x2="284" y2="408"></line>
+
+        <!-- timing note -->
+        <text class="t-note" x="540" y="108">Falling edge sees only the 220 Ω</text>
+        <text class="t-note" x="540" y="126">— about 50 µs.</text>
+        <text class="t-note" x="540" y="158">Rise is slower, ~1.4 ms through</text>
+        <text class="t-note" x="540" y="176">the parallel pull-ups, still far</text>
+        <text class="t-note" x="540" y="194">under the 50 ms minimum gap.</text>
+      </svg>
+      </div>
+      <figcaption><b>Keep <code>INPUT_PULLUP</code> set as well.</b> It costs nothing, and it means a disconnected reed reads high rather than floating. The internal pull-up alone is 20–50&nbsp;kΩ, too weak to hold the line against a bridge switching amps a few inches away.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">TBL&nbsp;1</span><h2>Net list</h2></div>
+    <div class="tbl-scroll">
+      <table>
+        <caption>Every pin claimed, and what is deliberately left free</caption>
+        <thead>
+          <tr><th>Pin</th><th>Rail</th><th>Goes to</th><th>Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="pin">D0 · D1</td><td><span class="rail r-sig">signal</span></td><td>USB serial</td><td>Console. Every sketch here is driven from it</td></tr>
+          <tr><td class="pin">D2</td><td><span class="rail r-sig">signal</span></td><td>Reed switch</td><td>INT0 — the only external interrupt the loop can use</td></tr>
+          <tr><td class="pin">D5</td><td><span class="rail r-sig">signal</span></td><td>L298N IN2</td><td><code>digitalWrite</code> only, never PWM</td></tr>
+          <tr><td class="pin">D6</td><td><span class="rail r-sig">signal</span></td><td>L298N IN1</td><td><code>digitalWrite</code> only, never PWM</td></tr>
+          <tr><td class="pin">D9</td><td><span class="rail r-sig">signal</span></td><td>L298N ENA</td><td>PWM, Timer1</td></tr>
+          <tr><td class="pin">D11</td><td><span class="rail r-sig">signal</span></td><td>Buzzer base</td><td><code>tone()</code> owns Timer2 — cannot disturb Timer1 motor PWM</td></tr>
+          <tr><td class="pin">A0 · A1 · A2</td><td><span class="rail r-sig">signal</span></td><td>Buttons</td><td>Short to GND, <code>INPUT_PULLUP</code></td></tr>
+          <tr><td class="pin">A4 · A5</td><td><span class="rail r-sig">signal</span></td><td>SDA · SCL</td><td>MPU6050 <em>and</em> LCD. Cannot be moved — <code>Wire</code> is tied to this peripheral</td></tr>
+          <tr><td class="pin">5V</td><td><span class="rail r-logic">5 V</span></td><td>L298N 5V, panel, IMU</td><td>Output from USB. Required once <code>5V-EN</code> is off</td></tr>
+          <tr><td class="pin">GND</td><td><span class="rail r-gnd">0 V</span></td><td>Supply negative</td><td>Its own wire to the star point — see Fig. 2</td></tr>
+          <tr class="res"><td class="pin">D8 · D10</td><td><span class="rail r-gnd">—</span></td><td>reserved</td><td>HW-039 EN and LPWM, so swapping drivers is a config change</td></tr>
+          <tr class="res"><td class="pin">D3</td><td><span class="rail r-gnd">—</span></td><td>reserved</td><td>MPU6050 INT (INT1). Optional; the part polls fine</td></tr>
+          <tr class="res"><td class="pin">D4 · D7 · D12 · D13 · A3</td><td><span class="rail r-gnd">—</span></td><td>free</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">TBL&nbsp;2</span><h2>Capacitors</h2></div>
+    <p class="lede">Four that matter, six to do it properly.</p>
+    <div class="tbl-scroll">
+      <table>
+        <caption>Buy low-ESR, and check ripple current rather than only capacitance</caption>
+        <thead>
+          <tr><th>Ref</th><th>Value</th><th>Rating</th><th>Across</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="pin">C1</td><td class="val">1000 µF</td><td class="rating"><b>50 V</b></td><td>L298N 12V ↔ GND</td><td>Bulk. Breakaway current comes from here, not down the supply leads</td></tr>
+          <tr><td class="pin">C2</td><td class="val">100 nF</td><td class="rating"><b>50 V</b></td><td>Same terminals, parallel with C1</td><td>An electrolytic's ESL makes it useless at PWM edge speeds</td></tr>
+          <tr><td class="pin">C3</td><td class="val">100 nF</td><td class="rating">any</td><td>MPU6050 VCC ↔ GND</td><td>Decoupling, at the module. You already have this one</td></tr>
+          <tr><td class="pin">C4</td><td class="val">220 nF</td><td class="rating">any</td><td>D2 ↔ GND</td><td>Reed filter — see Fig. 3</td></tr>
+          <tr><td class="pin">C5</td><td class="val">100 µF</td><td class="rating">16 V</td><td>5 V rail, panel end</td><td>The buzzer pulses current down a long wire</td></tr>
+          <tr><td class="pin">C6</td><td class="val">100 nF</td><td class="rating">any</td><td>L298N 5V ↔ GND</td><td>Only if that run from the Arduino is long</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:18px"><strong>Not fitted:</strong> no capacitor across the motor. It is polarised and the motor reverses, so an electrolytic there spends half its life reverse-biased; and any capacitor across a PWM'd bridge output is a near-short at every switching edge. If brush noise ever needs suppression it is ceramics only, 100 nF or less, rated for the full rail — and only once the reed actually shows pickup.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">SEQ</span><h2>Build order</h2></div>
+    <ol class="build">
+      <li><span><b>Check the actuator's plate against 25 V.</b> TVRO units come as 12, 24 and 36 V. Nothing below is safe if this is a 36 V unit.</span></li>
+      <li><span><b>Remove the <code>5V-EN</code> jumper</b> before the supply is ever connected.</span></li>
+      <li><span><b>Wire the two grounds to the supply negative separately.</b> Thick to L298N GND, its own thin wire to Arduino GND.</span></li>
+      <li><span><b>Fit C1 and C2 at the 12V/GND terminal block</b>, watching C1's polarity.</span></li>
+      <li><span><b>Arduino 5V → L298N 5V.</b> With the jumper off, the bridge's logic has no other supply.</span></li>
+      <li><span><b>D9/D6/D5 to ENA/IN1/IN2</b>, then OUT1/OUT2 to the motor. Leave OUT3/OUT4 empty.</span></li>
+      <li><span><b>Reed to D2</b> with its 4.7 kΩ, 220 Ω and 220 nF, then re-run the noise floor with the bridge powered — the <code>n</code> command. This is the configuration the original bench run could not test.</span></li>
+      <li><span><b>Panel and IMU last.</b> Neither is read by any code yet; all three flags in <code>Config.h</code> default to <code>0</code>.</span></li>
+    </ol>
+  </section>
+
+  <p class="unbuilt">None of this has been on hardware. The motor and reed rows describe hardware that has run separately; the buttons, buzzer and IMU are pin reservations so that <code>WIRING.md</code> and <code>Config.h</code> cannot drift apart. If <code>MOTOR_DRIVER</code> is ever switched to <code>DRV_HW039</code>, note that the BTS7960 is commonly specified 5.5–27 V, which leaves very little headroom above a 25 V rail.</p>
+
+</div>
+
+</body></html>
