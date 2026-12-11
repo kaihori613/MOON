@@ -28,12 +28,14 @@ the files here.
   `WIRING.md`, which wins where the two differ.
 - `circuit_image.png`: Cirkit Designer wiring diagram of the IMU-era build
   (Uno, L298N, MPU-style IMU, three buttons, buzzer), the hardware
-  `firmware/actuator_v1_imu/` was written for
+  the abandoned `firmware/actuator_v1_imu/` was written for
 - `Azimuth_Protractor-Page.pdf`: a printable azimuth protractor
 
 ## firmware/actuator_v1_imu/
 
-`actuator_v1.ino` from 2026-09-18, a later copy than
-`archive/actuator_v1/` that includes `Imu.h` and `Buzzer.h`. Those headers
-and the `Config.h` it was built with were not next to it on the laptop, so it does not compile on its own
-and `tools/syntax_check.sh` does not scan this folder. Kept for reference.
+`actuator_v1.ino` from 2026-09-18: an abandoned experiment that added an
+IMU (`Imu.h`) and a buzzer (`Buzzer.h`) to actuator_v1. It is not a newer
+version of `archive/actuator_v1/`; the design went a different way. Those
+headers and the `Config.h` it was built with were not next to it on the
+laptop, so it does not compile on its own and `tools/syntax_check.sh` does
+not scan this folder. Kept for reference only.
