@@ -166,6 +166,24 @@ Pass: the new peak is within about 0.3° of the saved one. In simulation, 90% of
 parked positions land within 0.25° of the true peak, so two sweeps should agree
 to about that.
 
+## 7. Keep the peak as the trim
+
+Once two sweeps agree, and with the `yaw` section of `config.json` filled in
+([host/README.md](../host/README.md#the-yaw-frame-controller_final)):
+
+```bash
+python moon_yaw.py --adopt-peak
+```
+
+This saves the difference between the measured peak and the computed azimuth
+as `trim_deg`. From then on, `python moon_yaw.py --port COM3` drives straight
+to the peak from the geometry alone, with no sweep.
+
+| check | pass |
+|---|---|
+| the printed trim | a few degrees at most. Over 15° it refuses, and the yaw frame needs checking, not the dish |
+| `moon_yaw.py --port COM3`, then `snr_peak.py --check` | `OK` |
+
 ## Results log
 
 Add a row per attempt, including failures: they are the useful ones.

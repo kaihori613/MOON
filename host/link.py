@@ -14,7 +14,7 @@ Commands used (actuator_v1's letters; controller_v1 and actuator_v2 keep them,
 with 'g' in degrees):
     s        status
     h        home
-    c        calibrate
+    c        calibrate            (controller_v1: 'c y')
     g <n>    go to absolute count
     <Enter>  stop
     k        clear fault
@@ -213,7 +213,17 @@ class ActuatorLink:
         self._write("h")
 
     def calibrate(self):
+        """Rev A: 'c' measures travel. controller_v1 only explains itself on
+        a bare 'c' -- use calibrate_travel() there."""
         self._write("c")
+
+    def calibrate_travel(self):
+        """
+        controller_v1: 'c y' sweeps to both cam stops and sets 0 deg at the
+        midpoint. The state reads CALIB until it is done, which can take ten
+        minutes or more; wait_idle() with a long timeout covers it.
+        """
+        self._write("c y")
 
     def move_to(self, counts: int):
         """Rev A: 'g' takes reed counts. See move_to_deg for Rev B."""

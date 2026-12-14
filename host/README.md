@@ -279,8 +279,10 @@ geostationary bird you only peak once, it is.
 `snr_peak.py` closes the outer loop. It drives `controller_final`'s
 `controller_v1` (or the archived `actuator_v2`, which speaks the same `g`) through
 `peak.sweep()` with `g <deg>` targets, and reads SNR from the RTL-SDR with
-`iq_metric.py` at each point once the PID has landed. `moon_yaw.py` cannot do
-this: it speaks `actuator_v1`, whose `g` takes reed counts.
+`iq_metric.py` at each point once the PID has landed. `moon_yaw.py` gets the
+dish there first from the geometry ([below](#the-yaw-frame-controller_final));
+this finds where the signal actually peaks, and `moon_yaw.py --adopt-peak`
+then keeps the difference as the trim.
 
 ```bash
 python snr_peak.py --simulate --sweep -8 8 1     # whole loop, fake dish, no hardware
@@ -406,10 +408,45 @@ pointed confidently at the wrong sky because a placeholder went unnoticed is
 worse than a program that refuses to start.
 
 That is enough for `--dry-run` to print the look angles, which is worth checking
-against a map before anything can move. The linkage below can stay blank until
-the actuator is drivable — the azimuth depends only on where you are standing.
+against a map before anything can move. The yaw frame and linkage below can
+stay blank until the actuator is drivable — the azimuth depends only on where
+you are standing.
 
-## Calibrating the linkage
+## The yaw frame (`controller_final`)
+
+`controller_final` positions in degrees from the AS5600 on the pivot, zero at
+the middle of the cam-stop travel after `c y`. Turning a compass heading into
+one of those angles takes two facts about the mount, in the `yaw` section of
+`config.json`:
+
+| key | what it is |
+|---|---|
+| `zero_azimuth_deg` | the heading the dish faces with the encoder at 0° |
+| `direction` | `+1` if a larger angle turns the dish clockwise seen from above (north → east), `-1` if anticlockwise |
+| `limit_deg` | the host refuses to command past this; default 55°, inside the ±59° cam stops |
+| `trim_deg` | the site correction; manual tuning and `--adopt-peak` write it |
+| `nudge_deg` | manual-tuning step, saved with the trim |
+
+```
+encoder = direction × wrap180(azimuth − zero_azimuth_deg) + trim_deg
+```
+
+To fill it in: `g 0` in the serial console and sight along the boom for
+`zero_azimuth_deg` (a compass is fine; see [compass headings](#compass-headings)).
+Then `g 10` and watch which way it turns for `direction`. Neither has a
+default, for the same reason the site coordinates don't.
+
+There is no linkage to model here: the encoder is on the pivot, so a degree
+on the encoder is a degree of yaw. What error is left, such as a heading read off a
+compass or a magnet glued slightly off-axis, is a constant, and the trim
+absorbs it. A config written before this section existed gets a blank one
+added the first time anything asks for it.
+
+Re-running `c y` re-finds the midpoint, and the sketch prints how far zero
+moved. If that is more than a few tenths of a degree, the saved trim is off
+by the same amount: re-peak, or shift `trim_deg` by it.
+
+## Calibrating the linkage (`actuator_v1`)
 
 The program needs to convert a heading into reed counts. Two models, picked by
 `linkage.model`:
@@ -489,12 +526,20 @@ Useful flags:
 
 | flag | effect |
 |---|---|
-| `--dry-run` | compute and print the pointing, touch no hardware |
-| `--home` | re-home even if the controller thinks it already knows where it is |
+| `--dry-run` | compute and print the pointing for each axis the config describes, touch no hardware |
+| `--calibrate` | `controller_final`: run `c y` (both cam stops, then centre) before pointing |
+| `--adopt-peak [file]` | `controller_final`: set the trim from `snr_peak.py`'s measured peak (`pointing.json` by default), touch no hardware |
+| `--home` | `actuator_v1`: re-home even if the controller thinks it already knows where it is |
 | `--no-auto` | skip the automatic cycle, go straight to manual tuning |
 | `-v` | echo every serial line, for when the link misbehaves |
 
-`--dry-run` also prints **degrees per reed count** at the target. That number is
+`moon_yaw.py` reads the status first and picks the axis from its unit:
+degrees means `controller_final` and the yaw frame, counts means `actuator_v1`
+and the linkage. With `controller_final` there is no homing step, because the encoder is
+absolute and its zero is in EEPROM. The cycle refuses to start with the kill
+switch thrown or no encoder, and clears any other fault first.
+
+For `actuator_v1`, `--dry-run` also prints **degrees per reed count** at the target. That number is
 the hard floor on yaw accuracy — the loop cannot hold tighter than one count no
 matter how it is tuned, and measured backlash sits on top of it. If it is
 coarser than the pointing accuracy yaw needs, the fix is mechanical (longer
@@ -515,17 +560,21 @@ q  or  Esc     quit
 
 Nothing is written to disk until you press `s`.
 
+On `controller_final` the step starts at `nudge_deg` (0.5°) and runs from
+0.25° to 8°. It never goes below 0.25° because that is the PID's deadband: a
+smaller move can finish without the dish moving at all.
+
 Held keys are coalesced: a new move is only issued once the previous one has
 finished, so leaning on an arrow key walks the actuator along instead of
 queueing up a pile of moves and overshooting.
 
 ## Testing it with no actuator
 
-`moon_yaw.py`'s serial side has no simulator any more — it belonged to
-`actuator_system/`, which was deleted in favour of `actuator_v1/`, and is
-recoverable from git history if that becomes painful. `snr_peak.py
---simulate` covers the degree-based loop instead, with a fake dish standing in
-for both the actuator and the SDR.
+`moon_yaw.py` has no interactive simulator, but `test_yaw.py` runs its
+`controller_final` side against a fake controller. That covers the automatic
+cycle, `--calibrate`, faults and the kill switch, and the tuning loop driven by
+scripted keypresses. `snr_peak.py --simulate` covers the SNR loop, with a fake
+dish standing in for both the actuator and the SDR.
 
 Everything else runs under pytest with no hardware, from `host/` with the
 project's `.venv` (`pip install -r requirements.txt numpy pytest`):
@@ -534,7 +583,7 @@ project's `.venv` (`pip install -r requirements.txt numpy pytest`):
 pytest
 ```
 
-165 passed as of 27 Oct 2026. `test_geometry.py` alone still needs nothing
+244 passed, 5 skipped (numpy and matplotlib not installed) as of 14 Dec 2026. `test_geometry.py` alone still needs nothing
 beyond the standard library: `python test_geometry.py`.
 
 Both SNR estimators refuse pure noise rather than return a number from it.
@@ -550,16 +599,18 @@ well, because by then the signal is the size of the noise's own scatter.
 
 | file | |
 |---|---|
-| `moon_yaw.py` | entry point for `actuator_v1`: automatic cycle, then manual tuning |
+| `moon_yaw.py` | entry point: point at the satellite from the geometry, then manual tuning; `--adopt-peak` takes the trim from `snr_peak.py` |
 | `snr_peak.py` | entry point for `controller_final`: peak on SDR SNR, then check against it |
 | `iq_metric.py` | live SNR from the RTL-SDR, in the shape `peak.sweep()` reads |
 | `sweep_plot.py` | `snr_peak.py --plot`: the sweep as a chart (needs matplotlib) |
 | `geometry.py` | look angles to a geostationary satellite; linkage models |
+| `yaw.py` | azimuth ↔ `controller_final` encoder degrees |
 | `link.py` | serial transport, speaks the sketch's existing console protocol (reads `controller_v1`'s status block and the older one-line status) |
-| `config.py` | site, linkage and trim persistence |
+| `config.py` | site, yaw frame, linkage and trim persistence |
 | `keys.py` | cross-platform single-keypress reader |
 | `test_geometry.py` | self-checks for the math |
 | `test_link.py` | `controller_v1` status parsing |
+| `test_yaw.py` | the yaw frame, and `moon_yaw.py` against a fake `controller_final` |
 | `test_snr_peak.py` | the outer loop's safety rules, against a fake link and dish |
 | `test_check_pointing.py` | when an SNR drop is real enough to call for a re-peak |
 | `test_iq_metric.py` | both SNR estimators and `SdrSnrMetric` on synthetic IQ |

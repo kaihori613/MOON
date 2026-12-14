@@ -18,6 +18,7 @@ import json
 from pathlib import Path
 
 from geometry import GOES18_LON_DEG, make_linkage
+from yaw import DEFAULT_LIMIT_DEG, YawFrameError, make_frame
 
 DEFAULT_PATH = Path(__file__).with_name("config.json")
 
@@ -55,6 +56,19 @@ TEMPLATE = {
         "counts_a": None,
         "angle_b_deg": None,
         "counts_b": None,
+    },
+    "yaw": {
+        "_comment": "controller_final (encoder degrees). zero_azimuth_deg is the "
+                    "heading the dish faces with the encoder at 0 deg, in the "
+                    "same frame as 'headings' above. direction is +1 if a larger "
+                    "encoder angle turns the dish clockwise seen from above, -1 "
+                    "if anticlockwise. trim_deg is what manual tuning writes "
+                    "back. See host/README.md.",
+        "zero_azimuth_deg": None,
+        "direction": None,
+        "limit_deg": DEFAULT_LIMIT_DEG,
+        "trim_deg": 0.0,
+        "nudge_deg": 0.5,
     },
     "tuning": {
         "_comment": "trim_counts is added to every computed target. It is what "
@@ -130,6 +144,24 @@ class Config:
                 f"linkage calibration incomplete in {self.path}: {', '.join(missing)}")
         return make_linkage(spec)
 
+    def yaw_frame(self):
+        """
+        The encoder frame for controller_final. A config written before this
+        section existed gets the blank section added, so there is something
+        to fill in rather than a key to guess the spelling of.
+        """
+        spec = self.data.get("yaw")
+        if spec is None:
+            self.data["yaw"] = json.loads(json.dumps(TEMPLATE["yaw"]))
+            self.save()
+            raise ConfigError(
+                f"added a blank 'yaw' section to {self.path}. Fill in "
+                "zero_azimuth_deg and direction; host/README.md says how.")
+        try:
+            return make_frame(spec)
+        except YawFrameError as exc:
+            raise ConfigError(f"{exc} in {self.path}") from exc
+
     # --- heading frame -----------------------------------------------------
 
     def to_linkage_frame(self, true_heading_deg: float) -> float:
@@ -162,3 +194,19 @@ class Config:
     @nudge.setter
     def nudge(self, value: int):
         self.data.setdefault("tuning", {})["nudge_counts"] = max(1, int(value))
+
+    @property
+    def trim_deg(self) -> float:
+        return float(self.data.get("yaw", {}).get("trim_deg", 0.0))
+
+    @trim_deg.setter
+    def trim_deg(self, value: float):
+        self.data.setdefault("yaw", {})["trim_deg"] = round(float(value), 3)
+
+    @property
+    def nudge_deg(self) -> float:
+        return max(0.05, float(self.data.get("yaw", {}).get("nudge_deg", 0.5)))
+
+    @nudge_deg.setter
+    def nudge_deg(self, value: float):
+        self.data.setdefault("yaw", {})["nudge_deg"] = round(max(0.05, float(value)), 3)

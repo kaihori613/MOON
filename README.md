@@ -65,8 +65,11 @@ using live SNR from an SDR instead of a human watching a signal meter
 (`snr_peak.py`). `link.py` reads `controller_v1`'s status block as well as
 the older sketches' one-line status, so `snr_peak.py` drives `controller_final`
 directly. The SNR loop is complete in simulation and tested, but has not yet
-run on the dish or the RTL-SDR. `moon_yaw.py` predates the encoder and still
-speaks `actuator_v1`'s reed counts. See
+run on the dish or the RTL-SDR. `moon_yaw.py` points `controller_final`
+at the satellite's computed azimuth through a two-number yaw frame in the
+config, then takes over for manual peaking. `--adopt-peak` saves the
+difference from `snr_peak.py`'s measured peak as the permanent trim. Neither
+has been run on hardware yet. See
 [host/README.md](host/README.md), and
 [docs/snr-bringup.md](docs/snr-bringup.md) for the order to bring it up on
 hardware.
