@@ -236,3 +236,22 @@ def test_noise_from_a_still_stream():
 def test_one_duty_only_is_reported_not_guessed():
     v, b, note = fit.fit_direction([(255, 0.5)] * 10)
     assert v is None and b is None and "only one duty" in note
+
+
+# ---------------------------------------------------------------------------
+#  The viewer, without a window
+# ---------------------------------------------------------------------------
+
+def test_viewer_redraws_when_a_slider_moves():
+    matplotlib = pytest.importorskip("matplotlib")
+    matplotlib.use("Agg")
+    import viewer
+
+    fig, sliders = viewer.build([10.0], 0.0, DishParams(), CFG)
+    text = fig.axes[2].texts[0]
+    assert "Config.h and dish as loaded" in text.get_text()
+    assert "landed" in text.get_text()
+
+    sliders["breakaway_duty"].set_val(100)      # too slow at duty 110
+    assert "changed: breakaway_duty 100" in text.get_text()
+    assert "FAULT stall" in text.get_text()

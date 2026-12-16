@@ -13,6 +13,27 @@ python simulate.py --compare kff=120,180,240 --plot   # overlay one run per valu
 
 ![g 10, then g 0](example.png)
 
+### Live, with sliders
+
+```bash
+python viewer.py                       # g 10 then g 0
+python viewer.py --moves 10 10.4 -5    # any sequence
+```
+
+This opens a window with the angle and duty plots and a slider for every gain
+and dish parameter. Move one and the moves re-run and redraw at once, with
+each move's result listed underneath. **reset** goes back to `Config.h` and the
+dish as loaded; **save PNG** writes `viewer.png`. Nothing changes `Config.h`:
+when a number looks better, copy it in yourself, or set it live on the dish
+with `p`/`f` and save it with `w`.
+
+Things worth trying:
+- drag **breakaway duty** up until the moves stall-fault, to see how much
+  margin the slow zone has
+- drag **slow-zone duty** down to see the same from the controller's side
+- raise **Kff** or **Kp** and watch the duty, not just the angle
+- raise **backlash** and **encoder noise** to see where the landings scatter
+
 Each move prints how it went:
 
 | column | meaning |
@@ -23,7 +44,7 @@ Each move prints how it went:
 | `overshoot` | how far the dish went past the target |
 | `reversals` | how often the motor changed direction |
 
-Only Python is needed. `--plot` needs `matplotlib`. There's no MATLAB: the
+Only Python is needed. `--plot` and `viewer.py` need `matplotlib`. There's no MATLAB: the
 firmware's logic is plain arithmetic at 50 Hz, and copying it into Python
 line for line gives a closer match than a block diagram would.
 
@@ -87,4 +108,4 @@ deadband; those stay as they are.
 cd sim && python -m pytest -q
 ```
 
-They need no hardware and no matplotlib. CI runs them on every PR.
+They need no hardware. The viewer's test is skipped without matplotlib. CI runs them on every PR.

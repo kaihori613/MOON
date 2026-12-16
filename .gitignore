@@ -25,6 +25,7 @@ host/sweep*.png
 # is the README's picture and is committed.)
 sim/sim.png
 sim/fit_check.png
+sim/viewer.png
 
 # Editor / IDE
 # Shared: the Run and Debug configurations (docs/dev-setup.md). Everything
