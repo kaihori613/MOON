@@ -74,6 +74,15 @@ has been run on hardware yet. See
 [docs/snr-bringup.md](docs/snr-bringup.md) for the order to bring it up on
 hardware.
 
+## `sim/`
+
+A simulation of `controller_final`'s control loop against a model of the dish,
+in plain Python, to see how the controller behaves and to try gains before
+flashing them. The controller half is the sketch's own logic, translated line
+for line and reading its numbers from `Config.h`. The dish half is placeholders
+until `fit.py` has been run on a serial log from the real one. See
+[sim/README.md](sim/README.md).
+
 ## Working on this
 
 [CONTRIBUTING.md](CONTRIBUTING.md) covers branches, pull requests and what to

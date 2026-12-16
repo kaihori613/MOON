@@ -32,6 +32,18 @@ jobs:
         env:
           MPLBACKEND: Agg
 
+  simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      # Standard library only; matplotlib is just for --plot.
+      - run: pip install pytest
+      - run: python -m pytest -q
+        working-directory: sim
+
   firmware-syntax:
     runs-on: ubuntu-latest
     steps:
